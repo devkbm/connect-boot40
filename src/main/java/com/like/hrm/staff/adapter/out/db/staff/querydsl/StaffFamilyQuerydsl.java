@@ -25,6 +25,9 @@ public class StaffFamilyQuerydsl {
  
 		QHrmCode hrmCode = QHrmCode.hrmCode;
 		
+		return null;
+		/*
+		
 		return queryFactory
 				.select(Projections.fields(StaffFamilyQueryResultDTO.class, 
 						qFamily.id.companyCode,
@@ -47,5 +50,6 @@ public class StaffFamilyQuerydsl {
 				.where(qFamily.id.companyCode.eq(companyCode)
 				  .and(qFamily.id.staffNo.eq(staffNo)))
 				.fetch();
+				*/
 	}
 }

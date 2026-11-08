@@ -24,8 +24,8 @@ public class StaffImageUploadService implements StaffImageUploadUseCase {
 
 	@Override
 	public String saveUploadImagePath(String companyCode, String staffNo, File file) throws IOException {
-		Staff entity = this.dbPort.select(companyCode, staffNo)
-				  .orElseThrow(() -> new EntityNotFoundException("직원정보가 존재하지 않습니다."));;
+		Staff entity = null; /* this.dbPort.select(companyCode, staffNo)
+				  .orElseThrow(() -> new EntityNotFoundException("직원정보가 존재하지 않습니다."));;*/
 
 		if (entity == null) return null;
 

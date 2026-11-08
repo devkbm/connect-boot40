@@ -18,7 +18,7 @@ public class StaffDeleteService implements StaffDeleteUseCase {
 	
 	@Override
 	public void delete(String companyCode, String id) {
-		this.dbPort.delete(companyCode, id);		
+		//this.dbPort.delete(companyCode, id);		
 	}
 
 }

@@ -7,8 +7,8 @@ import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
-import com.like.system.user.application.port.in.query.SystemUserQueryDTO;
-import com.like.system.user.application.port.in.query.SystemUserQueryResultDTO;
+import com.like.system.user.adapter.in.web.SystemUserQueryDTO;
+import com.like.system.user.adapter.in.web.SystemUserQueryResultDTO;
 
 @Mapper
 public interface SystemUserMapper {

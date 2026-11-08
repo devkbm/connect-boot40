@@ -13,25 +13,22 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.hrm.staff.application.port.in.staff.query.StaffCurrentAppointmentQueryResultDTO;
-import com.like.hrm.staff.application.port.in.staff.query.StaffQueryDTO;
-import com.like.hrm.staff.application.port.in.staff.query.StaffQueryResultDTO;
-import com.like.hrm.staff.application.port.in.staff.query.StaffQueryUseCase;
+import com.like.hrm.staff.adapter.out.db.staff.querydsl.StaffQueryQuerydsl;
 
 @PrimaryAdapter
 @RestController
 public class StaffQueryController {
 	
-	StaffQueryUseCase useCase;
+	StaffQueryQuerydsl query;
 	
-	StaffQueryController(StaffQueryUseCase useCase) {
-		this.useCase = useCase;		
+	StaffQueryController(StaffQueryQuerydsl query) {
+		this.query = query;		
 	}
 	
 	@GetMapping("/api/hrm/staff")
 	public ResponseEntity<?> getStaffList(StaffQueryDTO dto) {
 									
-		List<StaffQueryResultDTO> list = useCase.getStaffList(dto); 
+		List<StaffQueryResultDTO> list = query.getStaffList(dto); 
 		
 		return toList(list, MessageUtil.getQueryMessage(list.size()));
 	}
@@ -48,7 +45,7 @@ public class StaffQueryController {
 	@GetMapping("/api/hrm/staff/{id}/currentappointment")
 	public ResponseEntity<?> getStaffCurrentAppointment(@RequestParam String companyCode, @PathVariable String id) {
 		
-		StaffCurrentAppointmentQueryResultDTO dto = useCase.getStaffCurrentAppointment(companyCode, id);								
+		StaffCurrentAppointmentQueryResultDTO dto = query.getStaffCurrentAppointment(companyCode, id);								
 		
 		return toOne(dto, MessageUtil.getQueryMessage(dto == null ? 0 : 1));
 	}

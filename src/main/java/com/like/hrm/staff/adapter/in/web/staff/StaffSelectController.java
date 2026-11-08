@@ -10,23 +10,22 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.hrm.staff.application.port.in.staff.StaffSelectDTO;
-import com.like.hrm.staff.application.port.in.staff.StaffSelectUseCase;
+import com.like.hrm.staff.adapter.out.db.staff.querydsl.StaffQueryQuerydsl;
 
 @PrimaryAdapter
 @RestController
 public class StaffSelectController {
 	
-	private StaffSelectUseCase useCase;
+	StaffQueryQuerydsl query;
 		
-	public StaffSelectController(StaffSelectUseCase useCase) {
-		this.useCase = useCase;
+	public StaffSelectController(StaffQueryQuerydsl query) {
+		this.query = query;
 	}		
 	
 	@GetMapping("/api/hrm/staff/{id}")
-	public ResponseEntity<?> getStaff(@RequestParam String companyCode, @PathVariable String id) {
+	public ResponseEntity<?> getStaff(@RequestParam String companyCode, @PathVariable Long id) {
 								
-		StaffSelectDTO dto = useCase.select(companyCode, id); 
+		StaffSelectDTO dto = query.select(id); 
 		
 		return toOne(dto, MessageUtil.getQueryMessage(dto == null ? 0 : 1));
 	}		

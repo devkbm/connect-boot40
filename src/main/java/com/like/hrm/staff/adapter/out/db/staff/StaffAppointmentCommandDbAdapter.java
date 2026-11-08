@@ -21,8 +21,9 @@ public class StaffAppointmentCommandDbAdapter implements StaffAppointmentCommand
 	}
 	
 	@Override
-	public Optional<AppointmentRecord> select(String companyCode, String staffNo, Long seq) {				
-		return this.repository.findById(new AppointmentRecordId(companyCode, staffNo, seq));			
+	public Optional<AppointmentRecord> select(String companyCode, String staffNo, Long seq) {
+		return null;
+		//return this.repository.findById(new AppointmentRecordId(companyCode, staffNo, seq));			
 	}
 
 	@Override
@@ -32,7 +33,8 @@ public class StaffAppointmentCommandDbAdapter implements StaffAppointmentCommand
 
 	@Override
 	public void delete(String companyCode, String staffNo, Long seq) {
-		this.repository.deleteById(new AppointmentRecordId(companyCode, staffNo, seq));		
+		
+		//this.repository.deleteById(new AppointmentRecordId(companyCode, staffNo, seq));		
 	}	
 
 }

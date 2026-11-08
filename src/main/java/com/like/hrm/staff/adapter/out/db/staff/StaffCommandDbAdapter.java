@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 import com.like.hrm.staff.adapter.out.db.staff.data.StaffJpaRepository;
 import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
 import com.like.hrm.staff.domain.staff.Staff;
-import com.like.hrm.staff.domain.staff.StaffId;
 
 @SecondaryAdapter
 @Repository
@@ -21,8 +20,9 @@ public class StaffCommandDbAdapter implements StaffCommandDbPort {
 	}
 	
 	@Override
-	public Optional<Staff> select(String companyCode, String staffNo) {
-		return this.repository.findById(new StaffId(companyCode, staffNo));
+	public Optional<Staff> select(Long staffId) {
+		
+		return this.repository.findById(staffId);
 	}
 
 	@Override
@@ -31,8 +31,8 @@ public class StaffCommandDbAdapter implements StaffCommandDbPort {
 	}
 
 	@Override
-	public void delete(String companyCode, String staffNo) {
-		this.repository.deleteById(new StaffId(companyCode, staffNo));	
+	public void delete(Long staffId) {		
+		this.repository.deleteById(staffId);	
 	}
 
 }

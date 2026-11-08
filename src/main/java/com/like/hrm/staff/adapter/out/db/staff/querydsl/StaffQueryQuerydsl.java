@@ -5,9 +5,11 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.like.hrm.hrmcode.domain.QHrmCode;
-import com.like.hrm.staff.application.port.in.staff.query.StaffCurrentAppointmentQueryResultDTO;
-import com.like.hrm.staff.application.port.in.staff.query.StaffQueryDTO;
-import com.like.hrm.staff.application.port.in.staff.query.StaffQueryResultDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffCurrentAppointmentQueryResultDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffQueryDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffQueryResultDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffSelectDTO;
+import com.like.hrm.staff.domain.staff.QPerson;
 import com.like.hrm.staff.domain.staff.QStaff;
 import com.like.system.dept.domain.QDept;
 import com.querydsl.core.types.Projections;
@@ -24,8 +26,33 @@ public class StaffQueryQuerydsl {
 	}
 	
 	private final QStaff qStaff = QStaff.staff;
+	private final QPerson qPerson = QPerson.person;
+	
+	public StaffSelectDTO select(Long staffId) {
+		return queryFactory
+				.select(Projections.fields(StaffSelectDTO.class, 
+						qStaff.id.stringValue().as("staffId"),
+						qStaff.staffNo,
+						qStaff.seq,
+						qStaff.companyCode,
+						qPerson.name.name,
+						qPerson.name.nameEng,
+						qPerson.name.nameChi,
+						qPerson.rrn,
+						qPerson.gender,
+						qPerson.birthday,
+						qStaff.imagePath
+						)
+				)
+				.from(qStaff)
+				.join(qPerson)
+				.where(qStaff.id.eq(staffId))
+				.fetchFirst();
+	}
 		
 	public List<StaffQueryResultDTO> getStaffList(StaffQueryDTO dto) {
+		return null;
+		/*
 		return queryFactory
 				.select(Projections.fields(StaffQueryResultDTO.class, 
 						qStaff.id.companyCode,
@@ -41,6 +68,7 @@ public class StaffQueryQuerydsl {
 				)
 				.from(qStaff)
 				.fetch();
+				*/
 	}
 		
 	public StaffCurrentAppointmentQueryResultDTO getStaffCurrentAppointment(String companyCode, String staffNo) {
@@ -55,6 +83,9 @@ public class StaffQueryQuerydsl {
 		QHrmCode payStepCode = new QHrmCode("payStepCode");
 		QHrmCode jobCode = new QHrmCode("jobCode");			
 				
+		
+		return null;
+		/*
 		return queryFactory				
 				.select(Projections.fields(StaffCurrentAppointmentQueryResultDTO.class,
 						qStaff.id.companyCode,
@@ -103,7 +134,8 @@ public class StaffQueryQuerydsl {
 			   		.and(qStaff.currentAppointment.jobCode.eq(jobCode.id.code)))				   
 			   	.where(qStaff.id.companyCode.eq(companyCode)
 				  .and(qStaff.id.staffNo.eq(staffNo)))
-			   	.fetchFirst();				   	
+			   	.fetchFirst();		
+			   	*/		   	
 	}
 				
 	

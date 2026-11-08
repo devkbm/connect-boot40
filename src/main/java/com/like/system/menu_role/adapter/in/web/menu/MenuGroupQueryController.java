@@ -10,17 +10,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.system.menu_role.application.port.in.menu.query.MenuGroupQueryDTO;
-import com.like.system.menu_role.application.port.in.menu.query.MenuGroupQueryResultDTO;
-import com.like.system.menu_role.application.port.in.menu.query.MenuGroupQueryUseCase;
+import com.like.system.menu_role.adapter.out.db.menu.querydsl.MenuGroupQueryDbAdapter;
 
 @PrimaryAdapter
 @RestController
 public class MenuGroupQueryController {
 
-	MenuGroupQueryUseCase useCase;
+	MenuGroupQueryDbAdapter useCase;
 	
-	MenuGroupQueryController(MenuGroupQueryUseCase useCase) {
+	MenuGroupQueryController(MenuGroupQueryDbAdapter useCase) {
 		this.useCase = useCase;
 	}
 	

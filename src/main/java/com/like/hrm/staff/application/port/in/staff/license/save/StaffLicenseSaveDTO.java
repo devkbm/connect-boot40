@@ -13,9 +13,10 @@ import lombok.Builder;
 public record StaffLicenseSaveDTO(
 		String clientAppUrl,
 		String companyCode,			
-		@NotEmpty String staffNo,
-		String staffName,
+		//@NotEmpty String staffNo,
+		String staffId,
 		Long seq,
+		String staffName,		
 		@NotEmpty String licenseType,
 		@NotEmpty String licenseNumber,
 		LocalDate dateOfAcquisition,
@@ -52,9 +53,13 @@ public record StaffLicenseSaveDTO(
 	public static StaffLicenseSaveDTO toDTO(StaffLicense entity)  {
 		if (entity == null) return null; 
 		
+		return null;
+		
+		/*
 		return StaffLicenseSaveDTO.builder()
-				   .companyCode(entity.staff().id().companyCode())
-				   .staffNo(entity.staff().id().staffNo())
+				   //.companyCode(entity.staff().id().companyCode())
+				   //.staffNo(entity.staff().id().staffNo())
+				   .staffId(entity.id().staffId().toString())
 				   .staffName(entity.staff().name().getName())
 				   .seq(entity.id().seq())
 				   .licenseType(entity.licenseType())
@@ -63,5 +68,6 @@ public record StaffLicenseSaveDTO(
 				   .certificationAuthority(entity.certificationAuthority())
 				   .comment(entity.comment())
 				   .build();			
+				   */
 	}
 }

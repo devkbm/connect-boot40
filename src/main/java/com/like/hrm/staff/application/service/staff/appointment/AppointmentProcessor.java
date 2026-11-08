@@ -41,8 +41,8 @@ public class AppointmentProcessor implements StaffAppointmentApplyUseCase {
 		AppointmentRecord record = appointmentDbPort.select(companyCode, staffNo, seq)
 													.orElseThrow(() -> new EntityNotFoundException(staffNo + " 발령정보가 존재하지 않습니다."));
 		
-		Staff staff = staffDbPort.select(companyCode, staffNo)
-								 .orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));
+		Staff staff = null; /* staffDbPort.select(companyCode, staffNo)
+								 .orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));*/
 				
 		HrmCodeSelectDTO appointmentCode = hrmCode.select("HR0000", record.appointmentTypeCode());
 		
@@ -58,7 +58,7 @@ public class AppointmentProcessor implements StaffAppointmentApplyUseCase {
 			periodDbPort.save(period);
 		}
 
-		staff.applyAppointmentRecord(record);
+		//staff.applyAppointmentRecord(record);
 		
 		staffDbPort.save(staff);
 		

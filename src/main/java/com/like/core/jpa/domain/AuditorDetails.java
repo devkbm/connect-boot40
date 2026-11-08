@@ -6,8 +6,8 @@ import java.util.Objects;
 public final class AuditorDetails implements Serializable {    
 	private static final long serialVersionUID = 6038720304169228462L;
 	
-	private final String loggedUser;
-    private final String hostIp;    
+	String loggedUser;
+    String hostIp;    
 
     public AuditorDetails(String loggedUser, String hostIp) {
     	this.loggedUser = loggedUser;

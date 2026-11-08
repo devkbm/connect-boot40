@@ -27,12 +27,14 @@ public class AppointmentRecordList {
 		return appointmentRecordList.stream();
 	}
 	
+	/*
 	public AppointmentRecord get(Staff staff, Long seq) {		
 		return appointmentRecordList.stream()
 							   		.filter(e -> e.id().equals(new AppointmentRecordId(staff, seq)))
 							   		.findFirst()
 							   		.orElse(null);
 	}
+	*/
 	
 	public void add(AppointmentRecord record) {		
 		if (this.appointmentRecordList == null) this.appointmentRecordList = new LinkedHashSet<>(); 		
@@ -40,9 +42,11 @@ public class AppointmentRecordList {
 		this.appointmentRecordList.add(record);
 	}	
 	
+	/*
 	public void remove(Staff staff, Long seq) {		
 		this.appointmentRecordList.removeIf(e -> e.id().equals(new AppointmentRecordId(staff, seq)));			
 	}	
+	
 	
 	long nextSequence() {
 		long maxSeq = 0;
@@ -58,4 +62,5 @@ public class AppointmentRecordList {
 					
 		return maxSeq + 1;
 	}
+	*/
 }

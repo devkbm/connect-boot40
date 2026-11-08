@@ -29,8 +29,8 @@ public class StaffSchoolCareerSaveService implements StaffSchoolCareerSaveUseCas
 	
 	@Override
 	public void save(StaffSchoolCareerSaveDTO dto) {
-		Staff staff = staffDbPort.select(dto.companyCode(), dto.staffNo())
-							.orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다."));		
+		Staff staff = null; /* staffDbPort.select(dto.companyCode(), dto.staffId())
+							.orElseThrow(() -> new EntityNotFoundException(dto.staffId() + " 직원정보가 존재하지 않습니다."));		*/
 		StaffSchoolCareer entity = this.schoolCareerDbPort.select(new StaffSchoolCareerId(staff, dto.seq())).orElse(null);
 				
 		if (entity == null) {

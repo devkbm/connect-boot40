@@ -11,10 +11,12 @@ import lombok.Builder;
 public record StaffAppointmentRecordSelectDTO(
 		String clientAppUrl,
 		String companyCode,
-		@NotEmpty			
-		String staffNo,
-		String staffName,			
-		Long seq,
+		//@NotEmpty			
+		//String staffNo,
+		//String staffName,			
+		//Long seq,
+		String staffId,
+		String appointId,
 		String appointmentTypeCode,
 		String applyType,
 		LocalDate appointmentDate,

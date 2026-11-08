@@ -38,8 +38,8 @@ public class StaffAppointmentSaveService implements StaffAppointmentSaveUseCase 
 	@Override
 	public void save(StaffAppointmentRecordDTO dto) {		
 		
-		Staff staff = staffDbPort.select(dto.companyCode(), dto.staffNo())
-								 .orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다."));		
+		Staff staff = null; /* staffDbPort.select(dto.companyCode(), dto.staffNo())
+								 .orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다."));*/		
 				
 		AppointmentRecord entity = this.appointmentDbPort.select(dto.companyCode(), dto.staffNo(), dto.seq()).orElse(null);		
 		if (entity == null) {
@@ -50,7 +50,7 @@ public class StaffAppointmentSaveService implements StaffAppointmentSaveUseCase 
 		}
 		entity = this.appointmentDbPort.save(entity);
 						
-		apply.apply(entity.id().companyCode(), entity.id().staffNo(), entity.id().seq());							
+		//apply.apply(entity.id().companyCode(), entity.id().staffNo(), entity.id().seq());							
 	}
 	
 }

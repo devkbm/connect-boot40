@@ -29,8 +29,8 @@ public class StaffDutyResponsibilitySaveService implements StaffDutyResponsibili
 	
 	@Override
 	public void save(StaffDutyResponsibilitySaveDTO dto) {
-		Staff staff = this.staffDbPort.select(dto.companyCode(), dto.staffNo())
-								 .orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다."));
+		Staff staff = null; /* this.staffDbPort.select(dto.companyCode(), dto.staffNo())
+								 .orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다.")); */
 		StaffDuty entity = this.dutyDbPort.select(new StaffDutyId(staff, dto.seq())).orElse(null);
 		
 		if (entity == null) {

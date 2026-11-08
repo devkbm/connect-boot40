@@ -4,20 +4,18 @@ import static org.springframework.util.StringUtils.hasText;
 
 import java.util.List;
 
-import org.jmolecules.architecture.hexagonal.SecondaryAdapter;
 import org.springframework.stereotype.Repository;
 
-import com.like.system.menu_role.application.port.in.role.query.RoleQueryDTO;
-import com.like.system.menu_role.application.port.in.role.query.RoleQueryResultDTO;
-import com.like.system.menu_role.application.port.out.role.RoleQueryDbPort;
+import com.like.system.menu_role.adapter.in.web.role.query.RoleQueryDTO;
+import com.like.system.menu_role.adapter.in.web.role.query.RoleQueryResultDTO;
 import com.like.system.menu_role.adapter.out.db.role.jpa.QRoleJpaEntity;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Projections;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 
-@SecondaryAdapter
+
 @Repository
-public class RoleQueryDbAdpater implements RoleQueryDbPort {
+public class RoleQueryDbAdpater {
 
 	private JPAQueryFactory queryFactory;
 	private final QRoleJpaEntity qEntity = QRoleJpaEntity.roleJpaEntity;	
@@ -26,7 +24,6 @@ public class RoleQueryDbAdpater implements RoleQueryDbPort {
 		this.queryFactory = queryFactory;		
 	}
 	
-	@Override
 	public List<RoleQueryResultDTO> getRoleList(RoleQueryDTO dto) {		
 		
 		return queryFactory

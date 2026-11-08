@@ -29,10 +29,11 @@ import lombok.experimental.Accessors;
 public class ContactInfo extends AbstractAuditEntity {
 	
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumns({
+	/*@JoinColumns({
 		@JoinColumn(name = "ORG_CD", nullable=false, insertable=false, updatable=false),
 		@JoinColumn(name = "STAFF_NO", nullable=false, insertable=false, updatable=false)
-	})
+	})*/
+	@JoinColumn(name = "STAFF_ID", nullable=false, insertable=false, updatable=false)
 	private Staff staff;
 	
 	@EmbeddedId	

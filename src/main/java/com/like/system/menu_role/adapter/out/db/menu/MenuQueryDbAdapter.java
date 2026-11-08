@@ -4,33 +4,57 @@ import static org.springframework.util.StringUtils.hasText;
 
 import java.util.List;
 
-import org.jmolecules.architecture.hexagonal.SecondaryAdapter;
 import org.springframework.stereotype.Repository;
 
+import com.like.system.menu_role.adapter.in.web.menu.query.MenuQueryDTO;
+import com.like.system.menu_role.adapter.in.web.menu.query.MenuQueryResultDTO;
 import com.like.system.menu_role.adapter.out.db.menu.data.MenuJpaRepository;
-import com.like.system.menu_role.application.port.in.menu.query.MenuQueryDTO;
-import com.like.system.menu_role.application.port.out.menu.MenuQueryDbPort;
-import com.like.system.menu_role.domain.menu.Menu;
 import com.like.system.menu_role.domain.menu.QMenu;
 import com.like.system.menu_role.domain.menu.QMenuGroup;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.core.types.dsl.BooleanExpression;
 
-@SecondaryAdapter
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Projections;
+import com.querydsl.core.types.dsl.BooleanExpression;
+import com.querydsl.core.types.dsl.Expressions;
+import com.querydsl.jpa.impl.JPAQueryFactory;
+
 @Repository
-public class MenuQueryDbAdapter implements MenuQueryDbPort {
+public class MenuQueryDbAdapter  {
 
 	MenuJpaRepository repository;	
 	
-	private static final QMenu qType = QMenu.menu;
-	
-	MenuQueryDbAdapter(MenuJpaRepository repository) {
-		this.repository = repository;
+	JPAQueryFactory queryFactory;
+	private static final QMenu qMenu = QMenu.menu;
+		
+	MenuQueryDbAdapter(JPAQueryFactory queryFactory, MenuJpaRepository repository) {
+		this.queryFactory = queryFactory;
+		this.repository = repository;		
 	}
-	
-	@Override
-	public List<Menu> selectList(MenuQueryDTO dto) {		
-		return this.repository.findAll(getBooleanBuilder(dto));							  
+		
+	public List<MenuQueryResultDTO> selectList(MenuQueryDTO dto) {		
+		//return this.repository.findAll(getBooleanBuilder(dto));
+		return this.queryFactory
+				.select(Projections.fields(MenuQueryResultDTO.class,
+						qMenu.createdDt,
+						Expressions.simplePath(String.class, qMenu.createdBy, "loggedUser").as("createdBy"),
+						qMenu.modifiedDt,
+						Expressions.simplePath(String.class, qMenu.modifiedBy, "loggedUser").as("modifiedBy"),
+						qMenu.id.menuGroupId.companyCode,
+						qMenu.id.menuGroupId.menuGroupCode,
+						qMenu.id.menuCode,
+						qMenu.name.as("menuName"),
+						qMenu.appUrl,
+						qMenu.appIcon.appIconType,
+						qMenu.appIcon.appIcon,
+						qMenu.parentMenuCode,
+						qMenu.type.stringValue().as("menuType"),
+						qMenu.sequence,
+						qMenu.level						
+						))
+				.from(qMenu)
+				.where(getBooleanBuilder(dto))
+				.fetch();
+										
 	}
 	
 	
@@ -55,7 +79,7 @@ public class MenuQueryDbAdapter implements MenuQueryDbPort {
 	}
 	*/
 	private BooleanExpression likeMenuName(String menuName) {
-		return hasText(menuName) ? qType.name.like("%"+menuName+"%") : null;					
+		return hasText(menuName) ? qMenu.name.like("%"+menuName+"%") : null;					
 	}
 
 }

@@ -12,15 +12,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.system.menu_role.application.port.in.menu_role.select.MenuRoleHierarchySelectUseCase;
+import com.like.system.menu_role.adapter.out.db.menu.querydsl.MenuRoleHierarchySelectService;
 
 @PrimaryAdapter
 @RestController
 public class MenuRoleHierarchyQueryController {
 
-	MenuRoleHierarchySelectUseCase useCase;
+	MenuRoleHierarchySelectService useCase;
 	
-	MenuRoleHierarchyQueryController(MenuRoleHierarchySelectUseCase useCase) {
+	MenuRoleHierarchyQueryController(MenuRoleHierarchySelectService useCase) {
 		this.useCase = useCase;
 	}
 	

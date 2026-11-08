@@ -10,24 +10,22 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.system.user.application.port.in.query.SystemUserQueryDTO;
-import com.like.system.user.application.port.in.query.SystemUserQueryResultDTO;
-import com.like.system.user.application.port.in.query.SystemUserQueryUseCase;
+import com.like.system.user.adapter.out.db.mybatis.SystemUserMapper;
 
 @PrimaryAdapter
 @RestController
 public class SystemUserQueryController {
-
-	private SystemUserQueryUseCase useCase;
 	
-	public SystemUserQueryController(SystemUserQueryUseCase useCase) {
-		this.useCase = useCase;
+	SystemUserMapper query;
+	
+	public SystemUserQueryController(SystemUserMapper query) {
+		this.query = query;
 	}
 			
 	@GetMapping("/api/system/user")
 	public ResponseEntity<?> getUserList(SystemUserQueryDTO dto) {
 												
-		List<SystemUserQueryResultDTO> dtoList = useCase.selectList(dto);			
+		List<SystemUserQueryResultDTO> dtoList = query.selectList(dto);			
 		
 		return toList(dtoList, MessageUtil.getQueryMessage(dtoList.size()));
 	}

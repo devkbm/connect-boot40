@@ -11,9 +11,10 @@ import lombok.Builder;
 public record StaffFamilySelectDTO(
 		String clientAppUrl,
 		String companyCode,			
-		@NotEmpty String staffNo,
-		String staffName,
+		//@NotEmpty String staffNo,
+		String staffId,
 		Long seq,
+		String staffName,		
 		String familyName,
 		String familyRRN,
 		String familyRelation,
@@ -52,9 +53,12 @@ public record StaffFamilySelectDTO(
 	public static StaffFamilySelectDTO toDTO(StaffFamily entity) {
 		if (entity == null) return null;
 		
+		return null;
+		/*
 		return StaffFamilySelectDTO.builder()		
-				   .companyCode(entity.staff().id().companyCode())
-				   .staffNo(entity.staff().id().staffNo())
+				   //.companyCode(entity.staff().id().companyCode())
+				   //.staffNo(entity.staff().id().staffNo())
+				   .staffId(entity.id().staffId().toString())
 				   .staffName(entity.staff().name().getName())
 				   .seq(entity.id().seq())
 				   .familyName(entity.name())
@@ -63,6 +67,7 @@ public record StaffFamilySelectDTO(
 				   .occupation(entity.occupation())
 				   .schoolCareerType(entity.schoolCareerType())
 				   .comment(entity.comment())
-				   .build();									 							 							 							 					
+				   .build();
+				   */									 							 							 							 					
 	}
 }

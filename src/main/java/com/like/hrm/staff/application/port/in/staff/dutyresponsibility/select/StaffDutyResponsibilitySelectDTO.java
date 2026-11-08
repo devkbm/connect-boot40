@@ -11,10 +11,11 @@ import lombok.Builder;
 @Builder(access = AccessLevel.PRIVATE)
 public record StaffDutyResponsibilitySelectDTO(
 		String clientAppUrl,
-		String companyCode,			
-		String staffNo,
-		String staffName,
+		//String companyCode,			
+		//String staffNo,
+		String staffId,
 		Long seq,
+		String staffName,		
 		String dutyResponsibilityCode,
 		String dutyResponsibilityName,
 		LocalDate fromDate,
@@ -53,9 +54,13 @@ public record StaffDutyResponsibilitySelectDTO(
 	public static StaffDutyResponsibilitySelectDTO toDTO(StaffDuty entity) {			
 		if (entity == null) return null;
 		
+		return null;
+		
+		/*
 		return StaffDutyResponsibilitySelectDTO.builder()
-				   .companyCode(entity.staff().id().companyCode())
-				   .staffNo(entity.staff().id().staffNo())
+				   //.companyCode(entity.staff().id().companyCode())
+				   //.staffNo(entity.staff().id().staffNo())
+				   .staffId(entity.id().staffId().toString())   
 				   .staffName(entity.staff().name().getName())
 				   .seq(entity.id().seq())
 				   .dutyResponsibilityCode(entity.dutyResponsibilityCode())
@@ -64,6 +69,7 @@ public record StaffDutyResponsibilitySelectDTO(
 				   .toDate(entity.toDate())
 				   .isPayApply(entity.isPayApply())
 				   .build();
+				   */
 	}
 	
 }

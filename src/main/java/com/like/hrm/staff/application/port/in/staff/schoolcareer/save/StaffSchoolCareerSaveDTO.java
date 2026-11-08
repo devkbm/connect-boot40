@@ -13,9 +13,10 @@ import lombok.Builder;
 public record StaffSchoolCareerSaveDTO(
 		String clientAppUrl,
 		String companyCode,			
-		@NotEmpty String staffNo,
-		String staffName,
+		//@NotEmpty String staffNo,		
+		String staffId,		
 		Long seq,
+		String staffName,
 		@NotEmpty String schoolCareerType,
 		@NotEmpty String schoolCode,
 		LocalDate fromDate,
@@ -61,10 +62,13 @@ public record StaffSchoolCareerSaveDTO(
 	
 	public static StaffSchoolCareerSaveDTO toDTO(StaffSchoolCareer entity) {
 		if (entity == null) return null;			
-								
+					
+		return null;
+		/*
 		return StaffSchoolCareerSaveDTO.builder()
-				   .companyCode(entity.staff().id().companyCode())
-				   .staffNo(entity.staff().id().staffNo())
+				   //.companyCode(entity.staff().id().companyCode())
+				   //.staffNo(entity.staff().id().staffNo())
+				   .staffId(entity.id().staffId().toString())
 				   .staffName(entity.staff().name().getName())
 				   .seq(entity.id().seq())
 				   .schoolCareerType(entity.schoolCareerType())
@@ -76,6 +80,7 @@ public record StaffSchoolCareerSaveDTO(
 				   .location(entity.location())
 				   .lessonYear(entity.lessonYear())
 				   .comment(entity.comment())
-				   .build();												 						
+				   .build();
+				   */												 						
 	}
 }

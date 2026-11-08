@@ -12,12 +12,9 @@ import jakarta.persistence.Embeddable;
 public class StaffPeriodId implements Serializable {
 	
 	private static final long serialVersionUID = 1961973101886772836L;
-
-	@Column(name="ORG_CD")
-	String companyCode;
-		
-	@Column(name="STAFF_NO")
-	String staffNo;
+	
+	@Column(name="STAFF_ID")
+	Long staffId;
 	
 	@Column(name="PERIOD_TYPE_CD")
 	String periodType;
@@ -32,12 +29,11 @@ public class StaffPeriodId implements Serializable {
 			String periodType,
 			Long seq
 			) {
-		this.companyCode = staff.id().companyCode();
-		this.staffNo = staff.id().staffNo();
-		this.periodType = periodType;
+		this.staffId = staff.id();this.periodType = periodType;
 		this.seq = seq;
 	}
 	
+	/*
 	public StaffPeriodId(
 			String companyCode,
 			String staffNo,
@@ -49,13 +45,10 @@ public class StaffPeriodId implements Serializable {
 		this.periodType = periodType;
 		this.seq = seq;
 	}
+	*/
 
-	public String companyCode() {
-		return companyCode;
-	}
-
-	public String staffNo() {
-		return staffNo;
+	public Long staffId() {
+		return staffId;
 	}
 
 	public String periodType() {
@@ -68,7 +61,7 @@ public class StaffPeriodId implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(companyCode, periodType, seq, staffNo);
+		return Objects.hash(periodType, seq, staffId);
 	}
 
 	@Override
@@ -80,9 +73,11 @@ public class StaffPeriodId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		StaffPeriodId other = (StaffPeriodId) obj;
-		return Objects.equals(companyCode, other.companyCode) && Objects.equals(periodType, other.periodType)
-				&& Objects.equals(seq, other.seq) && Objects.equals(staffNo, other.staffNo);
+		return Objects.equals(periodType, other.periodType) && Objects.equals(seq, other.seq)
+				&& Objects.equals(staffId, other.staffId);
 	}
+
+	
 	
 	
 }

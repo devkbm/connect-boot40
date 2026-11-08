@@ -25,6 +25,9 @@ public class StaffLicenseQuerydsl {
 	
 		QHrmCode hrmCode = QHrmCode.hrmCode;
 		
+		return null;
+		
+		/*
 		return queryFactory
 				.select(Projections.fields(StaffLicenseQueryResultDTO.class, 
 						qLicense.id.companyCode,
@@ -46,5 +49,6 @@ public class StaffLicenseQuerydsl {
 				.where(qLicense.id.companyCode.eq(companyCode)
 				  .and(qLicense.id.staffNo.eq(staffNo)))
 				.fetch();
+				*/
 	}
 }

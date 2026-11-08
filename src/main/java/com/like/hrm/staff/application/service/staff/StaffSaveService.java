@@ -22,8 +22,9 @@ public class StaffSaveService implements StaffSaveUseCase {
 	
 	@Override
 	public void save(StaffSaveDTO dto) {
-		Staff staff = this.dbPort.select(dto.companyCode(), dto.staffNo())				
+		Staff staff = null; /* this.dbPort.select(dto.companyCode(), dto.staffNo())				
 								 .orElseThrow(() -> new EntityNotFoundException("직원정보가 존재하지 않습니다."));
+								 */
 		
 		dto.modifyEntity(staff);
 		

@@ -50,10 +50,11 @@ public class StaffSchoolCareer extends AbstractAuditEntity implements Serializab
 	private static final long serialVersionUID = 5879415854289672377L;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumns({
+	/*@JoinColumns({
 		@JoinColumn(name = "ORG_CD", nullable=false, insertable=false, updatable=false),
 		@JoinColumn(name = "STAFF_NO", nullable=false, insertable=false, updatable=false)
-	})
+	})*/
+	@JoinColumn(name = "STAFF_ID", nullable=false, insertable=false, updatable=false)
 	private Staff staff;
 
 	@EmbeddedId

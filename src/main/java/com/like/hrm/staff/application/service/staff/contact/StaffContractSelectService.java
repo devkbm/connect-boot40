@@ -21,8 +21,8 @@ public class StaffContractSelectService implements StaffContractSelectUseCase {
 
 	@Override
 	public StaffContactSelectDTO select(String companyCode, String staffNo) {
-		Staff staff = dbPort.select(companyCode, staffNo).orElse(null);
-		
+		Staff staff = null; /* dbPort.select(companyCode, staffNo).orElse(null);*/
+		 
 		return StaffContactSelectDTOMapper.toDTO(staff);
 	}
 }

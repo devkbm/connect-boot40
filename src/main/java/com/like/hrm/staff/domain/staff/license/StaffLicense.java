@@ -49,10 +49,12 @@ public class StaffLicense extends AbstractAuditEntity implements Serializable {
 	
 	// 취득일자, 자격면허, 자격면허인가번호, 발행기관, 필수면허번호여부, 이미지		
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumns({
+	/*@JoinColumns({
 		@JoinColumn(name = "ORG_CD", nullable=false, insertable=false, updatable=false),
 		@JoinColumn(name = "STAFF_NO", nullable=false, insertable=false, updatable=false)
 	})
+	*/
+	@JoinColumn(name = "STAFF_ID", nullable=false, insertable=false, updatable=false)
 	Staff staff;
 	
 	@EmbeddedId

@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.hrm.staff.adapter.out.db.staff.data.StaffJpaRepository;
-import com.like.hrm.staff.domain.staff.StaffId;
 
 @PrimaryAdapter
 @RestController
@@ -22,6 +21,7 @@ public class StaffFormValidController {
 		this.repository = repository;		
 	}
 	
+	/*
 	@GetMapping("/api/hrm/staff/{staffNo}/valid")
 	public ResponseEntity<?> isStaff(@RequestParam String companyCode, @PathVariable String staffNo) {
 		
@@ -29,6 +29,6 @@ public class StaffFormValidController {
 					
 		return toOne(exist, exist == true ? "직원정보가 존재합니다." : "직원정보가 존재하지 않습니다.");
 	}
-	
+	*/
 	
 }

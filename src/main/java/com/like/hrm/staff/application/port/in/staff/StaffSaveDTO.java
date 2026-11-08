@@ -22,7 +22,9 @@ public record StaffSaveDTO(
 		) {
 	
 	public void modifyEntity(Staff entity) {
+		/*
 		entity.modifyEntity(new StaffName(name, nameEng, nameChi)
 				 		   ,this.birthday);
+				 		   */
 	}
 }

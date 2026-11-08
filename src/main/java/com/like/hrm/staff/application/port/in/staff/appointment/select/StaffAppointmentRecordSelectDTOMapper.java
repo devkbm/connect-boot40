@@ -15,9 +15,11 @@ public class StaffAppointmentRecordSelectDTOMapper {
 		
 		return StaffAppointmentRecordSelectDTO
 				.builder()											 
-				.staffNo(entity.staff().id().staffNo())
-				.staffName(entity.staff().name().getName())
-				.seq(entity.id().seq())
+				//.staffNo(entity.staff().id().staffNo())
+				//.staffName(entity.staff().name().getName())
+				//.seq(entity.id().seq())
+				.staffId(entity.staff().id().toString())
+				.appointId(entity.id().toString())
 				.appointmentTypeCode(entity.appointmentTypeCode())
 				.applyType(entity.applyType().getCode())
 				.appointmentDate(entity.appointmentDate())

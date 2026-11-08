@@ -9,10 +9,10 @@ import com.like.hrm.staff.domain.staff.Staff;
 @SecondaryPort
 public interface StaffCommandDbPort {
 	
-	Optional<Staff> select(String companyCode, String staffNo);
+	Optional<Staff> select(Long staffId);
 	
 	void save(Staff entity);
 	
-	void delete(String companyCode, String staffNo);
+	void delete(Long staffId);
 
 }

@@ -12,29 +12,26 @@ import org.springframework.stereotype.Controller;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.like.hrm.staff.application.port.in.staff.StaffSelectDTO;
-import com.like.hrm.staff.application.port.in.staff.StaffSelectUseCase;
+import com.like.hrm.staff.adapter.out.db.staff.querydsl.StaffQueryQuerydsl;
 import com.like.system.file.adapter.out.file.FileConverterUtil;
 
 @PrimaryAdapter
 @Controller
 public class StaffImageDownloadController {
 		
-	StaffSelectUseCase useCase;
+	StaffQueryQuerydsl query;
 				
-	public StaffImageDownloadController(StaffSelectUseCase useCase) {		
-		this.useCase = useCase;
+	public StaffImageDownloadController(StaffQueryQuerydsl query) {		
+		this.query = query;
 	}
 	
 	@GetMapping("/api/hrm/staff/downloadimage")
-	public void downloadStaffImage(String companyCode
-								  ,String staffNo
-								  ,HttpServletResponse response) throws Exception {
-		StaffSelectDTO dto = useCase.select(companyCode, staffNo);
+	public void downloadStaffImage(String staffId,HttpServletResponse response) throws Exception {
+		StaffSelectDTO dto = query.select(Long.parseLong(staffId));
 		
-		File file = new File(dto.imagePath());
+		File file = new File(dto.getImagePath());
 		
-		this.setResponse(response, file.length(), staffNo, "application/octet-stream");
+		this.setResponse(response, file.length(), dto.getStaffNo(), "application/octet-stream");
 		
 		try (OutputStream os = response.getOutputStream()) {			
 			FileConverterUtil.fileToStream(file, os);			

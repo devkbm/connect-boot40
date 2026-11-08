@@ -24,6 +24,9 @@ public class StaffDutyResponsibilityQuerydsl {
 	public List<StaffDutyResponsibilityQueryResultDTO> select(String companyCode, String staffNo) {
 		QHrmCode hrmCode = QHrmCode.hrmCode;
 		
+		return null;
+		
+		/*
 		return queryFactory
 				.select(Projections.fields(StaffDutyResponsibilityQueryResultDTO.class, 
 						qDuty.id.companyCode,
@@ -44,5 +47,6 @@ public class StaffDutyResponsibilityQuerydsl {
 				.where(qDuty.id.companyCode.eq(companyCode)
 				  .and(qDuty.id.staffNo.eq(staffNo)))
 				.fetch();
+				*/
 	}
 }

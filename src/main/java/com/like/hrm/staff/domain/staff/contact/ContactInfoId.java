@@ -10,29 +10,21 @@ import jakarta.persistence.Embeddable;
 @Embeddable
 public class ContactInfoId {
 
-	@Column(name="ORG_CD")
-	String companyCode;
-		
-	@Column(name="STAFF_NO")
-	String staffNo;
+	@Column(name="STAFF_ID")
+	Long staffId;
 			
 	@Column(name="CONTACT_TYPE", comment="유형")
 	String type;	
 	
 	public ContactInfoId(Staff staff, String type) {
-		this.companyCode = staff.id().companyCode();
-		this.staffNo = staff.id().staffNo();
+		this.staffId = staff.id();
 		this.type = type;
 	}
 	
 	public ContactInfoId() {}
 
-	public String companyCode() {
-		return companyCode;
-	}
-
-	public String staffNo() {
-		return staffNo;
+	public Long staffId() {
+		return staffId;
 	}
 
 	public String type() {
@@ -41,7 +33,7 @@ public class ContactInfoId {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(companyCode, staffNo, type);
+		return Objects.hash(staffId, type);
 	}
 
 	@Override
@@ -53,11 +45,9 @@ public class ContactInfoId {
 		if (getClass() != obj.getClass())
 			return false;
 		ContactInfoId other = (ContactInfoId) obj;
-		return Objects.equals(companyCode, other.companyCode) && Objects.equals(staffNo, other.staffNo)
-				&& Objects.equals(type, other.type);
+		return Objects.equals(staffId, other.staffId) && Objects.equals(type, other.type);
 	}
-	
-	
-	
+
+		
 	
 }

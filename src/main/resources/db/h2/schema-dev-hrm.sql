@@ -89,6 +89,26 @@ CREATE TABLE HRMCODE (
 );
 COMMENT ON TABLE HRMCODE IS 'HRM코드';
 
+CREATE TABLE HRMPERSON (
+	CREATED_DT			  	TIMESTAMP			NULL		,
+	CREATED_USER_ID			VARCHAR(50)			NULL		,
+	CREATED_HOST_IP			VARCHAR(50)			NULL		,
+	CREATED_APP_URL			VARCHAR(500)		NULL		,
+	MODIFIED_DT			  	TIMESTAMP			NULL		,
+	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
+	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
+	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
+	PERSON_ID				BIGINT				NOT NULL	,	
+  	STAFF_NAME		      	VARCHAR(50)			NULL    	,
+  	STAFF_NAME_ENG	    	VARCHAR(50)			NULL    	,
+  	STAFF_NAME_CHI	    	VARCHAR(50)			NULL    	,  	
+  	RREGNO	            	VARCHAR(20)			NULL    	,  	
+  	GENDER              	VARCHAR(20)			NULL    	,
+  	BIRTHDAY            	DATE 	 			NULL    	,  	
+  	constraint pk_hrmperson primary key(PERSON_ID)
+);
+COMMENT ON TABLE HRMPERSON IS '개인정보';
+
 CREATE TABLE HRMSTAFF (
 	CREATED_DT			  	TIMESTAMP			NULL		,
 	CREATED_USER_ID			VARCHAR(50)			NULL		,
@@ -98,52 +118,19 @@ CREATE TABLE HRMSTAFF (
 	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
 	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
+	STAFF_ID				BIGINT				NOT NULL	,
+	PERSON_ID				BIGINT				NOT NULL	,	  	
   	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	STAFF_NAME		      	VARCHAR(50)			NULL    	,
-  	STAFF_NAME_ENG	    	VARCHAR(50)			NULL    	,
-  	STAFF_NAME_CHI	    	VARCHAR(50)			NULL    	,
-  	STAFF_YN				BOOLEAN				NULL		,
-  	RREGNO	            	VARCHAR(20)			NULL    	,  	
-  	GENDER              	VARCHAR(20)			NULL    	,
-  	BIRTHDAY            	TIMESTAMP  			NULL    	,
+  	SEQ						INT					NOT NULL	,
+  	ORG_CD				    VARCHAR(10)			NOT NULL	,
+  	JOIN_COMP_DT			DATE				NULL		,
+  	RETIRE_COMP_DT			DATE				NULL		,
+  	STAFF_YN				BOOLEAN				NOT NULL	,
   	IMG_PATH            	VARCHAR(50)			NULL    	,
-  	PARTNER_COMP_CODE		VARCHAR(10)			NULL    	,
-  	JOIN_COMP_DT			TIMESTAMP  			NULL    	,
-  	RETIRE_COMP_DT			TIMESTAMP  			NULL    	,
-  	WORK_STATE_CODE     	VARCHAR(20)			NULL    	,  		
-  	BLNG_DEPT_CODE      	VARCHAR(10)			NULL    	,	
-  	WORK_DEPT_CODE      	VARCHAR(10)			NULL    	,	
-  	JOB_GROUP_CODE      	VARCHAR(10)			NULL    	,	
-  	JOB_POSITION_CODE   	VARCHAR(10)			NULL    	,	
-  	OCCUPATION_CODE     	VARCHAR(10)			NULL    	,	
-  	JOB_GRADE_CODE      	VARCHAR(10)			NULL    	,	
-  	PAY_STEP_CODE       	VARCHAR(10)			NULL    	,	
-  	JOB_CODE            	VARCHAR(10)			NULL    	,	
-	constraint pk_hrmstaff primary key(STAFF_NO, ORG_CD)
+  	constraint pk_hrmstaff primary key(STAFF_ID)
 );
 COMMENT ON TABLE HRMSTAFF IS '직원정보';
 
-CREATE TABLE HRMSTAFFCONTACT (
-	CREATED_DT			  	TIMESTAMP			NULL		,
-	CREATED_USER_ID			VARCHAR(50)			NULL		,
-	CREATED_HOST_IP			VARCHAR(50)			NULL		,
-	CREATED_APP_URL			VARCHAR(500)		NULL		,
-	MODIFIED_DT			  	TIMESTAMP			NULL		,
-	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
-	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
-	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	CONTACT_TYPE	      	VARCHAR(10)			NOT NULL	,  
-  	ADDR_TYPE				VARCHAR(10)			NULL    	,	
-  	POST_NO					VARCHAR(10)			NULL    	,
-  	MAIN_ADDR				VARCHAR(500)		NULL    	,
-  	SUB_ADDR				VARCHAR(500)		NULL    	,
-  	PHONE_NO				VARCHAR(500)		NULL    	,
-	constraint pk_hrmstaffcontact primary key(ORG_CD, STAFF_NO, CONTACT_TYPE)
-);
-COMMENT ON TABLE HRMSTAFFCONTACT IS '직원연락처정보';
 
 CREATE TABLE HRMSTAFFAPPOINTMENTRECORD (
 	CREATED_DT			  	TIMESTAMP			NULL		,
@@ -154,16 +141,15 @@ CREATE TABLE HRMSTAFFAPPOINTMENTRECORD (
 	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
 	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	SEQ       		      	INT       			NOT NULL	,
+	APPOINT_ID				BIGINT				NOT NULL	,
+	STAFF_ID				BIGINT				NOT NULL	,	  	
   	APPOINTMENT_TYPE_CODE 	VARCHAR(10)	  		NOT NULL	,  
   	APPOINTMENT_DT	    	TIMESTAMP	  		NOT NULL	,
   	APPOINTMENT_END_DT		TIMESTAMP  			NULL    	,
   	RECORD_NAME		      	VARCHAR(50)			NULL    	,  
   	CMT       		      	VARCHAR(2000)		NULL    	,  
-  	APPLY_TYPE_CD       	VARCHAR(2)     		NULL    	,
-  	COMPLETE_YN       		BOOLEAN	      		NULL    	,  
+  	APPLY_TYPE_CD       	VARCHAR(2)     		NULL    	,  	
+  	PARTNER_COMP_CODE		VARCHAR(10)			NULL    	,
   	BLNG_DEPT_CODE      	VARCHAR(10)			NULL    	,	
   	WORK_DEPT_CODE      	VARCHAR(10)			NULL    	,	
   	JOB_GROUP_CODE      	VARCHAR(10)			NULL    	,	
@@ -173,9 +159,30 @@ CREATE TABLE HRMSTAFFAPPOINTMENTRECORD (
   	PAY_STEP_CODE       	VARCHAR(10)			NULL    	,	
   	JOB_CODE            	  VARCHAR(10)		NULL    	,	
   	DUTY_RESPONSIBILITY_CODE  VARCHAR(10)		NULL    	,	
-	constraint pk_hrmstaffappointmentrecord primary key(ORG_CD, STAFF_NO, SEQ)
+	constraint pk_hrmstaffappointmentrecord primary key(APPOINT_ID)
+	/*constraint fk_hrmstaffappointmentrecord1 foreign key(STAFF_ID) references HRMSTAFF(STAFF_ID)*/
 );
 COMMENT ON TABLE HRMSTAFFAPPOINTMENTRECORD IS '직원발령기록';
+
+CREATE TABLE HRMSTAFFCONTACT (
+	CREATED_DT			  	TIMESTAMP			NULL		,
+	CREATED_USER_ID			VARCHAR(50)			NULL		,
+	CREATED_HOST_IP			VARCHAR(50)			NULL		,
+	CREATED_APP_URL			VARCHAR(500)		NULL		,
+	MODIFIED_DT			  	TIMESTAMP			NULL		,
+	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
+	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
+	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
+	STAFF_ID				BIGINT				NOT NULL	,	
+  	CONTACT_TYPE	      	VARCHAR(10)			NOT NULL	,  
+  	ADDR_TYPE				VARCHAR(10)			NULL    	,	
+  	POST_NO					VARCHAR(10)			NULL    	,
+  	MAIN_ADDR				VARCHAR(500)		NULL    	,
+  	SUB_ADDR				VARCHAR(500)		NULL    	,
+  	PHONE_NO				VARCHAR(500)		NULL    	,
+	constraint pk_hrmstaffcontact primary key(STAFF_ID, CONTACT_TYPE)
+);
+COMMENT ON TABLE HRMSTAFFCONTACT IS '직원연락처정보';
 
 CREATE TABLE HRMSTAFFDUTYRESPONSIBILITY (
 	CREATED_DT			  	TIMESTAMP			NULL		,
@@ -186,14 +193,13 @@ CREATE TABLE HRMSTAFFDUTYRESPONSIBILITY (
 	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
 	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
+	STAFF_ID				BIGINT				NOT NULL	,	
   	SEQ       		      	INT       			NOT NULL	,  
   	DUTY_RESPONSIBILITY_CODE  VARCHAR(10)		NULL    	,	
   	FROM_DT			        TIMESTAMP		    NULL    	,
   	TO_DT 			        TIMESTAMP		    NULL    	,
   	PAY_APPLY_YN 			BOOLEAN 		    NULL    	,
-	constraint pk_hrmstaffdutyresponsibility primary key(ORG_CD, STAFF_NO, SEQ)
+	constraint pk_hrmstaffdutyresponsibility primary key(STAFF_ID, SEQ)
 );
 COMMENT ON TABLE HRMSTAFFDUTYRESPONSIBILITY IS '직원직책정보';
 
@@ -206,16 +212,15 @@ CREATE TABLE HRMSTAFFFAMILY (
 	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
 	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	SEQ       		      	INT       			NOT NULL	, 	 
+	STAFF_ID				BIGINT				NOT NULL	,
+	SEQ       		      	INT       			NOT NULL	, 	 
   	FAMILY_NAME         	VARCHAR(50)			NULL    	,		
   	RREGNO              	VARCHAR(50)			NULL    	,	
   	FAMILY_REL_CODE     	VARCHAR(50)			NULL    	,	
   	OCCUPATION_NAME     	VARCHAR(50)			NULL    	,	
   	SCHOOL_CAREER_CODE  	VARCHAR(50)			NULL    	,		
   	CMT                 	VARCHAR(2000)	  	NULL    	,	
-	constraint pk_hrmstafffamily primary key(ORG_CD, STAFF_NO, SEQ)
+	constraint pk_hrmstafffamily primary key(STAFF_ID, SEQ)
 );
 COMMENT ON TABLE HRMSTAFFFAMILY IS '직원가족정보';
 
@@ -228,15 +233,14 @@ CREATE TABLE HRMSTAFFLICENSE (
 	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
 	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	SEQ       		      	INT       			NOT NULL	,  
+	STAFF_ID				BIGINT				NOT NULL	,
+	SEQ       		      	INT       			NOT NULL	,  
   	LICENSE_TYPE        	VARCHAR(50)			NULL    	,	
   	LICENSE_NO          	VARCHAR(50)			NULL    	,	
   	DATE_OF_ACQUISITION 	TIMESTAMP  			NULL    	,	
   	CERTIFICATION_AUTHORITY VARCHAR(50)			NULL    	,	  
   	CMT                 	VARCHAR(2000)	  	NULL    	,	
-	constraint pk_hrmstafflicense primary key(ORG_CD, STAFF_NO, SEQ)
+	constraint pk_hrmstafflicense primary key(STAFF_ID, SEQ)
 );
 COMMENT ON TABLE HRMSTAFFLICENSE IS '직원가족정보';
 
@@ -249,9 +253,8 @@ CREATE TABLE HRMSTAFFSCHOOLCAREER (
 	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
 	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	SEQ       		      	INT       			NOT NULL	,	  
+	STAFF_ID				BIGINT				NOT NULL	,
+	SEQ       		      	INT       			NOT NULL	,	  
   	SCHOOL_CAREER_CODE  	VARCHAR(50)			NULL    	,	
   	SCHOOL_CODE         	VARCHAR(50)			NULL    	,	
   	FROM_DT             	TIMESTAMP  			NULL    	,	
@@ -261,29 +264,9 @@ CREATE TABLE HRMSTAFFSCHOOLCAREER (
   	LOCATION_NAME       	VARCHAR(50)			NULL    	,		
   	LESSON_YEAR         	VARCHAR(50)			NULL    	,	  
   	CMT                 	VARCHAR(2000)	  	NULL    	,	
-	constraint pk_hrmstaffschoolcareer primary key(ORG_CD, STAFF_NO, SEQ)
+	constraint pk_hrmstaffschoolcareer primary key(STAFF_ID, SEQ)
 );
 COMMENT ON TABLE HRMSTAFFSCHOOLCAREER IS '직원가족정보';
-
-CREATE TABLE HRMSTAFFPERIOD (
-	CREATED_DT			  	TIMESTAMP			NULL		,
-	CREATED_USER_ID			VARCHAR(50)			NULL		,
-	CREATED_HOST_IP			VARCHAR(50)			NULL		,
-	CREATED_APP_URL			VARCHAR(500)		NULL		,
-	MODIFIED_DT			  	TIMESTAMP			NULL		,
-	MODIFIED_USER_ID		VARCHAR(50)			NULL		,
-	MODIFIED_HOST_IP		VARCHAR(50)			NULL		,
-	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
-	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,
-  	PERIOD_TYPE_CD			VARCHAR(10)			NOT NULL	,	
-  	SEQ       		      	INT       			NOT NULL	,	    	
-  	FROM_DT             	TIMESTAMP  			NULL    	,	
-  	TO_DT               	TIMESTAMP  			NULL    	,	  		 
-  	CMT                 	VARCHAR(2000)	  	NULL    	,	
-	constraint pk_hrmstaffperiod primary key(ORG_CD, STAFF_NO, PERIOD_TYPE_CD, SEQ)
-);
-COMMENT ON TABLE HRMSTAFFPERIOD IS '직원가족정보';
 
 CREATE TABLE HRMDUTYAPP (
 	CREATED_DT			  	TIMESTAMP			NULL		,
@@ -296,7 +279,7 @@ CREATE TABLE HRMDUTYAPP (
 	MODIFIED_APP_URL		VARCHAR(500)		NULL		,
 	DUTY_ID          	 	BIGINT             	NOT NULL 	,
 	ORG_CD				    VARCHAR(10)			NOT NULL	,
-  	STAFF_NO			    VARCHAR(10)			NOT NULL	,  		   	
+  	STAFF_NO	 		    VARCHAR(10)			NOT NULL	,  		   	
   	DUTY_REASON         	VARCHAR(50)			NULL    	,	  		  		
   	CMT                 	VARCHAR(2000)	  	NULL    	,	
 	constraint pk_hrmdutyapp primary key(DUTY_ID)

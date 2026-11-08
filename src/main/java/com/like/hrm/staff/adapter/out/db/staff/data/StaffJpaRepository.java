@@ -5,8 +5,7 @@ import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
 import com.like.hrm.staff.domain.staff.Staff;
-import com.like.hrm.staff.domain.staff.StaffId;
 
 @Repository
-public interface StaffJpaRepository extends JpaRepository<Staff, StaffId>, QuerydslPredicateExecutor<Staff> {			
+public interface StaffJpaRepository extends JpaRepository<Staff, Long>, QuerydslPredicateExecutor<Staff> {			
 }

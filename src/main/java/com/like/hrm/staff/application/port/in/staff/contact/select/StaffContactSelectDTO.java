@@ -7,7 +7,8 @@ import lombok.Builder;
 public record StaffContactSelectDTO(
 		String clientAppUrl,
 		String companyCode,						
-		@NotEmpty String staffNo,
+		//@NotEmpty String staffNo,
+		String staffId,
 		String staffName,
 		String homeAddressType,
 		String homePostNumber,

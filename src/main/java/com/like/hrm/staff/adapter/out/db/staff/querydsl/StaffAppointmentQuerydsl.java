@@ -8,8 +8,8 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.like.hrm.hrmcode.domain.QHrmCode;
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryDTO;
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryResultDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffAppointmentQueryDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffAppointmentQueryResultDTO;
 import com.like.hrm.staff.domain.staff.QStaff;
 import com.like.hrm.staff.domain.staff.appointment.QAppointmentRecord;
 import com.like.system.dept.domain.QDept;
@@ -29,6 +29,10 @@ public class StaffAppointmentQuerydsl {
 	private final QStaff qStaff = QStaff.staff;
 	private final QAppointmentRecord qRecord = QAppointmentRecord.appointmentRecord;			
 	
+	public List<StaffAppointmentQueryResultDTO> select(String a, String b) {
+		return null;
+	}
+	
 	public List<StaffAppointmentQueryResultDTO> query(StaffAppointmentQueryDTO dto) {
 		QHrmCode hrmCode = QHrmCode.hrmCode;
 		
@@ -43,6 +47,9 @@ public class StaffAppointmentQuerydsl {
 		QHrmCode jobCode = new QHrmCode("jobCode");				
 		QHrmCode dutyResponsibilityCode = new QHrmCode("dutyResponsibilityCode");
 		
+		return null;
+		
+		/*
 		return queryFactory
 				.select(Projections.fields(StaffAppointmentQueryResultDTO.class, 
 						qRecord.id.companyCode,
@@ -117,22 +124,27 @@ public class StaffAppointmentQuerydsl {
 						betweenDate(dto.from(), dto.to())
 				)
 				.fetch();
+				*/
 	}
 	
 	private BooleanExpression eqCompanyCode(String companyCode) {
-		return hasText(companyCode) ? qStaff.id.companyCode.eq(companyCode) : null;					
+		return null;
+		//return hasText(companyCode) ? qStaff.id.companyCode.eq(companyCode) : null;					
 	}
 	
 	private BooleanExpression eqStaffNo(String staffNo) {
-		return hasText(staffNo) ? qStaff.id.staffNo.eq(staffNo) : null;					
+		return null;
+		//return hasText(staffNo) ? qStaff.id.staffNo.eq(staffNo) : null;					
 	}
 	
 	private BooleanExpression eqAppointmentTypeCode(String appointmentTypeCode) {
-		return hasText(appointmentTypeCode) ? qRecord.appointmentTypeCode.eq(appointmentTypeCode) : null;					
+		return null;
+		//return hasText(appointmentTypeCode) ? qRecord.appointmentTypeCode.eq(appointmentTypeCode) : null;					
 	}
 	
 	private BooleanExpression betweenDate(LocalDate from, LocalDate to) {
-		return from != null && to != null ? qRecord.appointmentDate.between(from, to) : null;				
+		return null;
+		//return from != null && to != null ? qRecord.appointmentDate.between(from, to) : null;				
 	}
 	
 }

@@ -29,8 +29,8 @@ public class StaffFamilySaveService implements StaffFamilySaveUseCase {
 	
 	@Override
 	public void save(StaffFamilySaveDTO dto) {
-		Staff staff = this.staffDbPort.select(dto.companyCode(), dto.staffNo())
-								 	  .orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다."));
+		Staff staff = null; /* this.staffDbPort.select(dto.companyCode(), dto.staffNo())
+								 	  .orElseThrow(() -> new EntityNotFoundException(dto.staffNo() + " 직원정보가 존재하지 않습니다.")); */
 		StaffFamily entity = familyDbPort.select(new StaffFamilyId(staff, dto.seq())).orElse(null);
 		
 		if (entity == null) {

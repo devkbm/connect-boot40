@@ -31,10 +31,10 @@ public class StaffCreateExcelUploadService implements StaffCreateExcelUploadUseC
 			
 			StaffNoCreateStrategy strategy = () -> dto.getStaffNo();
 			
-			Staff staff = new Staff(dto.getCompanyCode()
+			Staff staff = null; /* new Staff(dto.getCompanyCode()
 					               ,strategy
 					               ,new StaffName(dto.getName(), dto.getNameEng(), dto.getNameEng())
-					               ,dto.getResidentRegistrationNumber());
+					               ,dto.getResidentRegistrationNumber());*/
 										
 			dbPort.save(staff);
 		}
@@ -42,7 +42,8 @@ public class StaffCreateExcelUploadService implements StaffCreateExcelUploadUseC
 	}
 	
 	private boolean isExistStaff(String companyCode, String staffNo) {
-		return dbPort.select(companyCode, staffNo).isPresent();
+		return false;
+		//return dbPort.select(companyCode, staffNo).isPresent();
 	}
 	
 }

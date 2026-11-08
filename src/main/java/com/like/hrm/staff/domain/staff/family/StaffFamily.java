@@ -37,10 +37,13 @@ public class StaffFamily extends AbstractAuditEntity implements Serializable {
 	private static final long serialVersionUID = -3377701513438383323L;
 
 	@ManyToOne(fetch = FetchType.LAZY)
+	/*
 	@JoinColumns({
 		@JoinColumn(name = "ORG_CD", nullable=false, insertable=false, updatable=false),
 		@JoinColumn(name = "STAFF_NO", nullable=false, insertable=false, updatable=false)
 	})
+	*/
+	@JoinColumn(name = "STAFF_ID", nullable=false, insertable=false, updatable=false)
 	Staff staff;
 	
 	@EmbeddedId

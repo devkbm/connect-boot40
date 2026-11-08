@@ -11,7 +11,6 @@ import com.like.hrm.anualleave.domain.model.AnualLeaveId;
 import com.like.hrm.anualleave.domain.model.AnualLeaveRepository;
 import com.like.hrm.staff.adapter.out.db.staff.data.StaffJpaRepository;
 import com.like.hrm.staff.domain.staff.Staff;
-import com.like.hrm.staff.domain.staff.StaffId;
 
 @Service
 @Transactional
@@ -52,8 +51,11 @@ public class AnualLeaveService {
 	
 	
 	private Staff findStaff(String companyCode, String staffNo) {
+		return null;
+		/*
 		return staffRepository.findById(new StaffId(companyCode, staffNo))
 				 .orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원번호가 존재하지 않습니다."));
+				 */
 	}
 	
 }

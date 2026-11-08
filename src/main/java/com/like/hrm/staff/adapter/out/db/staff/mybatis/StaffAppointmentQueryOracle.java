@@ -5,8 +5,8 @@ import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryDTO;
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryResultDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffAppointmentQueryDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffAppointmentQueryResultDTO;
 
 @Mapper
 public interface StaffAppointmentQueryOracle {

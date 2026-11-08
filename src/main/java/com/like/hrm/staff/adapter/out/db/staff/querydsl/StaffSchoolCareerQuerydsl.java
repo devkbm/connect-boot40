@@ -26,7 +26,10 @@ public class StaffSchoolCareerQuerydsl {
 		
 		QHrmCode school = QHrmCode.hrmCode;			// HR0010
 		QHrmCode career = new QHrmCode("career");;	// HR0009
-							
+					
+		return null;
+		
+		/*
 		return queryFactory
 				.select(Projections.fields(StaffSchoolCareerQueryResultDTO.class,
 						qCareer.id.companyCode,
@@ -55,6 +58,8 @@ public class StaffSchoolCareerQuerydsl {
 					.and(qCareer.schoolCode.eq(school.id.code)))
 				.where(qCareer.id.companyCode.eq(companyCode)
 				.and(qCareer.id.staffNo.eq(staffNo)))
-				.fetch();				
+				.fetch();	
+				
+							*/
 	}
 }

@@ -11,6 +11,7 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
 import jakarta.persistence.ManyToOne;
@@ -22,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.like.core.jpa.domain.AbstractAuditEntity;
 import com.like.hrm.staff.domain.staff.Staff;
 
+import io.hypersistence.utils.hibernate.id.Tsid;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -43,14 +45,21 @@ public class AppointmentRecord extends AbstractAuditEntity implements Serializab
 	private static final long serialVersionUID = 3842729148497015523L;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumns({
+	/*@JoinColumns({
 		@JoinColumn(name = "ORG_CD", nullable=false, insertable=false, updatable=false),
 		@JoinColumn(name = "STAFF_NO", nullable=false, insertable=false, updatable=false)
-	})
+	})*/
+	@JoinColumn(name = "STAFF_ID", nullable=false, insertable=false, updatable=false)
+	
 	private Staff staff;
 	
-	@EmbeddedId
-	AppointmentRecordId id;
+	//@EmbeddedId
+	//AppointmentRecordId id;
+	
+	@Id
+	@Tsid
+	@Column(name="APPOINT_ID")
+	Long id;
 			
 	@Column(name="APPOINTMENT_TYPE_CODE", comment="발령분류코드")
 	String appointmentTypeCode;
@@ -89,7 +98,7 @@ public class AppointmentRecord extends AbstractAuditEntity implements Serializab
 			AppointmentInformation info
 			) {
 		this.staff = staff;
-		this.id = new AppointmentRecordId(staff, staff.appointmentRecordList().nextSequence());
+		//this.id = new AppointmentRecordId(staff, staff.appointmentRecordList().nextSequence());
 		this.appointmentTypeCode = appointmentTypeCode;
 		this.applyType = applyType;
 		this.appointmentDate = appointmentDate;

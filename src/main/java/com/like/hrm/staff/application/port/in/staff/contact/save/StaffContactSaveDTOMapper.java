@@ -42,8 +42,9 @@ public class StaffContactSaveDTOMapper {
 		
 							
 		return StaffContactSaveDTO.builder()
-				  .companyCode(staff.id().companyCode())	
-		 		  .staffNo(staff.id().staffNo())		 		  
+				  //.companyCode(staff.id().companyCode())	
+		 		  //.staffNo(staff.id().staffNo())
+		 		  .staffId(staff.id().toString())
 		 		  .homeAddressType(home.map(ContactInfo::address).map(Address::addressType).orElse(null))
 		 		  .homePostNumber(home.map(ContactInfo::address).map(Address::postNumber).orElse(null))
 		 		  .homeMainAddress(home.map(ContactInfo::address).map(Address::mainAddress).orElse(null))

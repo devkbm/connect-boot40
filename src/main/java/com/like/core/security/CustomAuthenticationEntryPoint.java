@@ -1,7 +1,6 @@
 package com.like.core.security;
 
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 
 import jakarta.servlet.ServletException;
@@ -21,6 +20,9 @@ public class CustomAuthenticationEntryPoint extends LoginUrlAuthenticationEntryP
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException exception) throws IOException, ServletException {
+    	
+    	System.out.println("CustomAuthenticationEntryPoint");
+    	
         if (XML_HTTP_REQUEST.equals(request.getHeader(X_REQUESTED_WITH))) {
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
         } else {

@@ -26,8 +26,8 @@ public class StaffContractSaveService implements StaffContractSaveUseCase {
 
 	@Override
 	public void save(StaffContactSaveDTO dto) {
-		Staff staff = staffDbPort.select(dto.companyCode(), dto.staffNo())
-							.orElseThrow(() -> new EntityNotFoundException("직원정보가 존재하지 않습니다."));;										
+		Staff staff = null; /* staffDbPort.select(dto.companyCode(), dto.staffNo())
+							.orElseThrow(() -> new EntityNotFoundException("직원정보가 존재하지 않습니다."));; */										
 		
 		this.dbPort.save(StaffContactSaveDTOMapper.toEntity(staff, dto));		
 	}

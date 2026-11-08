@@ -12,24 +12,24 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryDTO;
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryResultDTO;
-import com.like.hrm.staff.application.port.in.staff.appointment.query.StaffAppointmentQueryUseCase;
+import com.like.hrm.staff.adapter.in.web.staff.StaffAppointmentQueryDTO;
+import com.like.hrm.staff.adapter.in.web.staff.StaffAppointmentQueryResultDTO;
+import com.like.hrm.staff.adapter.out.db.staff.querydsl.StaffAppointmentQuerydsl;
 
 @PrimaryAdapter
 @RestController
 public class StaffAppointmentQueryController {
 
-	StaffAppointmentQueryUseCase useCase;
+	StaffAppointmentQuerydsl query;
 	
-	public StaffAppointmentQueryController(StaffAppointmentQueryUseCase useCase) {
-		this.useCase = useCase;
+	public StaffAppointmentQueryController(StaffAppointmentQuerydsl useCase) {
+		this.query = useCase;
 	}
 	
 	@GetMapping("/api/hrm/staff/{staffId}/record")
 	public ResponseEntity<?> getStaffAppointmentRecordList(@RequestParam String companyCode, @PathVariable String staffId) {
 										
-		List<StaffAppointmentQueryResultDTO> list = useCase.select(companyCode, staffId); 		
+		List<StaffAppointmentQueryResultDTO> list = query.select(companyCode, staffId); 		
 		
 		return toList(list, MessageUtil.getQueryMessage(list.size()));
 	}
@@ -37,7 +37,7 @@ public class StaffAppointmentQueryController {
 	@GetMapping("/api/hrm/staff/record")
 	public ResponseEntity<?> getAllAppointmentRecordList(StaffAppointmentQueryDTO dto) {
 										
-		List<StaffAppointmentQueryResultDTO> list = useCase.query(dto); 		
+		List<StaffAppointmentQueryResultDTO> list = query.query(dto); 		
 		
 		return toList(list, MessageUtil.getQueryMessage(list.size()));
 	}

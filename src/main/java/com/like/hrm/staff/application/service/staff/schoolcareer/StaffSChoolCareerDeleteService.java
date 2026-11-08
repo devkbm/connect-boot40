@@ -21,8 +21,8 @@ public class StaffSChoolCareerDeleteService implements StaffSchoolCareerDeleteUs
 	
 	@Override
 	public void delete(String companyCode, String staffNo, Long seq) {
-		Staff staff = dbPort.select(companyCode, staffNo)
-							.orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));
+		Staff staff = null; /* dbPort.select(companyCode, staffNo)
+							.orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));*/
 		staff.schoolCareerList().remove(staff, seq);
 		
 		this.dbPort.save(staff);

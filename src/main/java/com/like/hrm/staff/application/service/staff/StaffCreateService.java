@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import com.like.hrm.staff.application.port.in.staff.StaffCreateDTO;
 import com.like.hrm.staff.application.port.in.staff.StaffCreateUseCase;
+import com.like.hrm.staff.application.port.out.staff.PersonCommandDbPort;
 import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.StaffName;
@@ -16,10 +17,12 @@ import jakarta.persistence.EntityExistsException;
 @Service
 public class StaffCreateService implements StaffCreateUseCase {
 
-	StaffCommandDbPort dbPort;
+	PersonCommandDbPort personDbPort;
+	StaffCommandDbPort staffDbPort;
 	
-	StaffCreateService(StaffCommandDbPort dbPort) {
-		this.dbPort = dbPort;
+	StaffCreateService(PersonCommandDbPort personDbPort, StaffCommandDbPort staffDbPort) {
+		this.personDbPort = personDbPort;
+		this.staffDbPort = staffDbPort;
 	}
 	
 	@Override
@@ -28,20 +31,22 @@ public class StaffCreateService implements StaffCreateUseCase {
 
 		StaffNoCreateStrategy strategy = () -> dto.staffNo();
 		
-		Staff staff = new Staff(
+		
+		Staff staff = null; /*new Staff(
 				dto.companyCode(),
 				strategy,
 				new StaffName(dto.name(), dto.nameEng(), dto.nameEng()),
 				dto.residentRegistrationNumber()
-				);
+				);*/
 		
 		staff.createdAppUrl(dto.clientAppUrl());
 									
-		dbPort.save(staff);
+		staffDbPort.save(staff);
 	}
 	
 	private boolean isExistStaff(String companyCode, String staffNo) {
-		return dbPort.select(companyCode, staffNo).isPresent();
-	}
+		return false;
+		//return staffDbPort.select(companyCode, staffNo).isPresent();
+	}	
 
 }

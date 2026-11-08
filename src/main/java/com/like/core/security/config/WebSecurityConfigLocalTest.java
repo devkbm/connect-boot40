@@ -1,7 +1,9 @@
 package com.like.core.security.config;
 
 import java.util.Arrays;
+import java.util.List;
 
+import org.springframework.boot.security.autoconfigure.web.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -51,35 +53,26 @@ public class WebSecurityConfigLocalTest<S extends Session> {
 	
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		http.csrf(csrf -> csrf.disable())			
+		http//.csrf(csrf -> csrf.ignoringRequestMatchers(PathRequest.toH2Console()))
+			.csrf(csrf -> csrf.disable())
 			.cors(cors -> cors.configurationSource(corsConfigurationSource()))
-			.headers(headers -> headers.frameOptions(frame -> frame.disable()))	// h2-console 테스트를 위한 설정
+			.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))				// h2-console 테스트를 위한 설정 <iframe> 허용
 			.sessionManagement((s) -> s.maximumSessions(1).sessionRegistry(sessionRegistry()))
 			.securityContext((securityContext) -> securityContext.requireExplicitSave(true))
-			.authorizeHttpRequests(authorize -> 
+			.authorizeHttpRequests(authorize -> 							
 				authorize.requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
-						.requestMatchers("/api/system/user/login").permitAll()			// 로그인 API
-						.requestMatchers("/test/**").permitAll()				// 테스트 API
-						.requestMatchers("/h2/**").permitAll()					// h2-console 
-						.requestMatchers("/h2-console/**").permitAll()			// h2-console						
-						.anyRequest().authenticated()
-						//.anyRequest().permitAll()
-						)								
+						.requestMatchers("/h2-console/**").permitAll()				// h2-console
+						//.requestMatchers(PathRequest.toH2Console()).permitAll()				// h2-console						
+						.requestMatchers("/api/system/user/login").permitAll()				// 로그인 API
+						.requestMatchers("/test/**").permitAll()							// 테스트 API																		
+						.anyRequest().authenticated()					
+						)			
 			.oauth2Login(customConfigurer -> customConfigurer
 				.successHandler(oAuth2AuthenticationSuccessHandler)
 				.authorizationEndpoint(endPointConfig -> endPointConfig.authorizationRequestResolver(customAuthorizationRequestResolver))
 				.userInfoEndpoint(endPointConfig -> endPointConfig.userService(customOAuth2UserService))														
 			)
-			.exceptionHandling((auth) -> auth.authenticationEntryPoint(new CustomAuthenticationEntryPoint("/login")))	// HTTP STATUS 302 -> 401 Unauthorized 로 변경
-			//.oauth2Login(Customizer.withDefaults())
-			//.oauth2Client(Customizer.withDefaults())
-			/*
-			.logout(logout -> logout.logoutUrl("/api/system/user/logout")
-									.invalidateHttpSession(true)
-									.deleteCookies("JSESSIONID")			
-									.logoutSuccessUrl("/")
-									.permitAll())
-									*/
+			.exceptionHandling((auth) -> auth.authenticationEntryPoint(new CustomAuthenticationEntryPoint("/login")))	// HTTP STATUS 302 -> 401 Unauthorized 로 변경					
 			;
 				
 			
@@ -91,7 +84,7 @@ public class WebSecurityConfigLocalTest<S extends Session> {
        CorsConfiguration configuration = new CorsConfiguration();       
 
        configuration.setAllowedOriginPatterns(Arrays.asList("*"));
-       //configuration.setAllowedOriginPatterns(Arrays.asList("https://localhost:4200","https://4200-firebase-connect-angular19-antdgit-1746601239828.cluster-zumahodzirciuujpqvsniawo3o.cloudworkstations.dev:[*]"));
+       //configuration.setAllowedOriginPatterns(List.of("https://localhost:4200","https://localhost:8090/h2-console/*"));
        //configuration.addAllowedOrigin("http://localhost:4200");       
        //configuration.setAllowedOrigins(Arrays.asList("http://localhost:4200","http://175.114.176.195:4200"));       
                            
@@ -118,10 +111,14 @@ public class WebSecurityConfigLocalTest<S extends Session> {
        return source;
 	}
 	
+	
 	@Bean
-    AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
+    AuthenticationManager authenticationManager(
+    		AuthenticationConfiguration authenticationConfiguration
+    		) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
+    
 	
 	@Bean
 	PasswordEncoder bCryptPasswordEncoder() {
@@ -135,6 +132,10 @@ public class WebSecurityConfigLocalTest<S extends Session> {
 	
 	@Bean                                                        
 	WebSecurityCustomizer webSecurityCustomizer() {
-		return (web) -> web.ignoring().requestMatchers("/static/**");
+		return (web) -> web.ignoring()
+				.requestMatchers(PathRequest.toStaticResources().atCommonLocations())
+				.requestMatchers("/h2-console/**")
+				//.requestMatchers("/static/**","/h2-db/**")
+				;
 	}
 }

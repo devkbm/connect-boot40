@@ -3,7 +3,7 @@ package com.like.core.jpa.domain;
 import org.hibernate.annotations.CompositeType;
 import org.hibernate.annotations.CompositeTypeRegistration;
 import org.hibernate.envers.Audited;
-//import org.hibernate.annotations.TypeDef;
+
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -20,19 +20,10 @@ import jakarta.persistence.PreUpdate;
 
 import java.time.LocalDateTime;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-
 /**
  * @see https://stackoverflow.com/questions/61813715/spring-boot-auditing-hostname-and-hostip
  *
  */
-@Getter(value = AccessLevel.PUBLIC)
-/*
-@TypeDef(name = "AuditorDetails",
-    typeClass = AuditorDetailsType.class,
-    defaultForType = AuditorDetails.class)
-*/
 @CompositeTypeRegistration( embeddableClass = AuditorDetails.class, userType = AuditorDetailsType.class )
 @Audited
 @MappedSuperclass
@@ -52,7 +43,7 @@ public abstract class AbstractAuditEntity {
     AuditorDetails createdBy;
 
     @Column(name = "CREATED_APP_URL", updatable = false)
-    protected String createdAppUrl;
+    String createdAppUrl;
     
     @LastModifiedDate
     @Column(name = "MODIFIED_DT")    
@@ -67,7 +58,7 @@ public abstract class AbstractAuditEntity {
     AuditorDetails modifiedBy;   
 
     @Column(name = "MODIFIED_APP_URL")
-    protected String modifiedAppUrl;       
+    String modifiedAppUrl;       
     
     protected AbstractAuditEntity() {}
         
@@ -89,19 +80,29 @@ public abstract class AbstractAuditEntity {
     	this.modifiedAppUrl = appUrl;
     }
 
-    /*
-	@Override
-	public String toString() {
-		
-		String createdByLoggedUser = this.createdBy != null ? createdBy.getLoggedUser() : null;
-		String createdByHospIp = this.createdBy != null ? createdBy.getHostIp() : null;
-		String modifiedByLoggedUser = this.modifiedBy != null ? modifiedBy.getLoggedUser() : null;
-		String modifiedByHospIp = this.modifiedBy != null ? modifiedBy.getHostIp() : null;
-		
-		return "AbstractAuditEntity [createdDt=" + createdDt + ", createdByLoggedUser=" + createdByLoggedUser 
-				+ ", createdByHospIp=" + createdByHospIp 	+ ", createdAppUrl=" + createdAppUrl 
-				+ ", modifiedDt=" + modifiedDt + ", modifiedByLoggedUser=" + modifiedByLoggedUser 
-				+ ", modifiedByHospIp=" + modifiedByHospIp + ", modifiedAppUrl=" + modifiedAppUrl + "]";
+	public LocalDateTime getCreatedDt() {
+		return createdDt;
 	}
-	*/    
+
+	public AuditorDetails getCreatedBy() {
+		return createdBy;
+	}
+
+	public String getCreatedAppUrl() {
+		return createdAppUrl;
+	}
+
+	public LocalDateTime getModifiedDt() {
+		return modifiedDt;
+	}
+
+	public AuditorDetails getModifiedBy() {
+		return modifiedBy;
+	}
+
+	public String getModifiedAppUrl() {
+		return modifiedAppUrl;
+	}
+	
+    
 }

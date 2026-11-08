@@ -13,11 +13,8 @@ public class StaffLicenseId implements Serializable {
 	
 	private static final long serialVersionUID = -2126754308967909563L;
 
-	@Column(name="ORG_CD")
-	String companyCode;
-		
-	@Column(name="STAFF_NO")
-	String staffNo;
+	@Column(name="STAFF_ID")
+	Long staffId;
 			
 	@Column(name="SEQ", comment="등록순번")
 	Long seq;
@@ -25,23 +22,20 @@ public class StaffLicenseId implements Serializable {
 	public StaffLicenseId() {} 
 	
 	public StaffLicenseId(Staff staff, Long seq) {
-		this.companyCode = staff.id().companyCode();
-		this.staffNo = staff.id().staffNo();
+		this.staffId = staff.id();
 		this.seq = seq;
 	}	
 	
+	/*
 	public StaffLicenseId(String companyCode, String staffNo, Long seq) {
 		this.companyCode = companyCode;
 		this.staffNo = staffNo;
 		this.seq = seq;
 	}
+	*/
 
-	public String companyCode() {
-		return companyCode;
-	}
-
-	public String staffNo() {
-		return staffNo;
+	public Long staffId() {
+		return staffId;
 	}
 
 	public Long seq() {
@@ -50,7 +44,7 @@ public class StaffLicenseId implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(companyCode, seq, staffNo);
+		return Objects.hash(seq, staffId);
 	}
 
 	@Override
@@ -62,9 +56,10 @@ public class StaffLicenseId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		StaffLicenseId other = (StaffLicenseId) obj;
-		return Objects.equals(companyCode, other.companyCode) && Objects.equals(seq, other.seq)
-				&& Objects.equals(staffNo, other.staffNo);
+		return Objects.equals(seq, other.seq) && Objects.equals(staffId, other.staffId);
 	}
+
+	
 	
 	
 	

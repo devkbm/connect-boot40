@@ -28,6 +28,7 @@ public class PayItemStaffQuerydsl {
 		QPayItem qPayItem = QPayItem.payItem;
 		QStaff qStaff = QStaff.staff;
 		
+		/*
 		return queryFactory
 				.select(Projections.fields(PayItemStaffQueryResultDTO.class, 
 						qPayItemStaff.id.stringValue().as("id"),
@@ -54,5 +55,8 @@ public class PayItemStaffQuerydsl {
 						.and(qPayItemStaff.payItemCode.eq(qPayItem.id.payItemCode))
 					)					
 				.fetch();
+				*/
+		
+		return null;
 	}
 }

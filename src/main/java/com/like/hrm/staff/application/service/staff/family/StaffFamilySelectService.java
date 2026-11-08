@@ -22,8 +22,8 @@ public class StaffFamilySelectService implements StaffFamilySelectUseCase {
 
 	@Override
 	public StaffFamilySelectDTO select(String companyCode, String staffNo, Long seq) {
-		Staff staff = dbPort.select(companyCode, staffNo)
-							.orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));
+		Staff staff = null; /* dbPort.select(companyCode, staffNo)
+							.orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다.")); */
 		return StaffFamilySelectDTO.toDTO(staff.familyList().get(staff, seq));
 	}
 }

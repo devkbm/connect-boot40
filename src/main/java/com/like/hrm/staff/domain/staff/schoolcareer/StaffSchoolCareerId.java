@@ -12,45 +12,39 @@ import com.like.hrm.staff.domain.staff.Staff;
 public class StaffSchoolCareerId implements Serializable {
 		
 	private static final long serialVersionUID = -752236787842572663L;
-
-	@Column(name="ORG_CD")
-	String companyCode;
-		
-	@Column(name="STAFF_NO")
-	String staffNo;
+	
+	@Column(name="STAFF_ID")
+	Long staffId;
 			
 	@Column(name="SEQ", comment="등록순번")
 	Long seq;
 	
 	public StaffSchoolCareerId(Staff staff, Long seq) {
-		this.companyCode = staff.id().companyCode();
-		this.staffNo = staff.id().staffNo();
+		this.staffId = staff.id();		
 		this.seq = seq;
 	}
 	
+	/*
 	public StaffSchoolCareerId(String companyCode, String staffNo, Long seq) {
 		this.companyCode = companyCode;
 		this.staffNo = staffNo;
 		this.seq = seq;
 	}
+	*/
 	
 	protected StaffSchoolCareerId() {}
 
-	public String companyCode() {
-		return companyCode;
+	public Long staffId() {
+		return staffId;
 	}
-
-	public String staffNo() {
-		return staffNo;
-	}
-
+	
 	public Long seq() {
 		return seq;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(companyCode, seq, staffNo);
+		return Objects.hash(seq, staffId);
 	}
 
 	@Override
@@ -62,11 +56,7 @@ public class StaffSchoolCareerId implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		StaffSchoolCareerId other = (StaffSchoolCareerId) obj;
-		return Objects.equals(companyCode, other.companyCode) && Objects.equals(seq, other.seq)
-				&& Objects.equals(staffNo, other.staffNo);
-	} 
-	
-	
-	
+		return Objects.equals(seq, other.seq) && Objects.equals(staffId, other.staffId);
+	}	
 	
 }

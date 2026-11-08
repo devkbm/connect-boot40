@@ -23,8 +23,8 @@ public class StaffDutyResponsibilitySelectService implements StaffDutyResponsibi
 
 	@Override
 	public StaffDutyResponsibilitySelectDTO select(String companyCode, String staffNo, Long seq) {
-		Staff staff = this.dbPort.select(companyCode, staffNo)
-								 .orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));
+		Staff staff = null; /* this.dbPort.select(companyCode, staffNo)
+								 .orElseThrow(() -> new EntityNotFoundException(staffNo + " 직원정보가 존재하지 않습니다."));*/
 		StaffDuty entity = staff.staffDutyResponsibilityList().get(staff, seq);
 				
 		return StaffDutyResponsibilitySelectDTO.toDTO(entity);
