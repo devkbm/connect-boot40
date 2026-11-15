@@ -33,7 +33,7 @@ public class MenuHierarchyByRolesSelectService implements MenuHierarchyByRolesSe
 		copyTreeNode(list, copy_list);
 		
 		return copy_list;
-	}
+	}	
 	
 	private void copyTreeNode(List<MenuHierarchy> original_list, List<MenuHierarchyNgZorroDTO> copy_list) {
 		MenuHierarchyNgZorroDTO newNode = null;
@@ -62,5 +62,7 @@ public class MenuHierarchyByRolesSelectService implements MenuHierarchyByRolesSe
 	private MenuHierarchyNgZorroDTO convert(MenuHierarchy dto) {
 		return MenuHierarchyNgZorroDTO.build(dto); 
 	}
+
+	
 
 }

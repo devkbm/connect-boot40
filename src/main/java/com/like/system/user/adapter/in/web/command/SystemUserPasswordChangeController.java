@@ -1,4 +1,4 @@
-package com.like.system.user.adapter.in.web;
+package com.like.system.user.adapter.in.web.command;
 
 import static com.like.core.web.util.ResponseEntityUtil.toList;
 

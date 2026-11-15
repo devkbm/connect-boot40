@@ -81,4 +81,5 @@ public class WebResourceQuerydsl {
 	private BooleanExpression likeDescription(String description) {
 		return hasText(description) ? qWebResource.description.like("%"+description+"%") : null;
 	}
+	
 }

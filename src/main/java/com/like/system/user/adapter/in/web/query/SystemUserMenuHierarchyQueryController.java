@@ -1,4 +1,4 @@
-package com.like.system.user.adapter.in.web;
+package com.like.system.user.adapter.in.web.query;
 
 import static com.like.core.web.util.ResponseEntityUtil.toList;
 
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
 import com.like.system.menu_role.export.MenuHierarchyNgZorroDTO;
-import com.like.system.user.application.port.in.menu.SystemUserMenuHierarchyQueryUseCase;
+import com.like.system.user.adapter.out.query.SystemUserMenuHierarchyQueryService;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,9 +22,9 @@ import lombok.extern.slf4j.Slf4j;
 @RestController
 public class SystemUserMenuHierarchyQueryController {
 
-	SystemUserMenuHierarchyQueryUseCase useCase;
+	SystemUserMenuHierarchyQueryService useCase;
 	
-	SystemUserMenuHierarchyQueryController(SystemUserMenuHierarchyQueryUseCase useCase) {
+	SystemUserMenuHierarchyQueryController(SystemUserMenuHierarchyQueryService useCase) {
 		this.useCase = useCase;
 	}
 	

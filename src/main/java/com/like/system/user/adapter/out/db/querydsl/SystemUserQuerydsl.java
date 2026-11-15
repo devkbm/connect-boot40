@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.like.system.user.adapter.in.web.SystemUserQueryDTO;
-import com.like.system.user.adapter.in.web.SystemUserQueryResultDTO;
+import com.like.system.user.adapter.in.web.query.SystemUserQueryDTO;
+import com.like.system.user.adapter.in.web.query.SystemUserQueryResultDTO;
 import com.like.system.user.domain.QSystemUser;
 import com.like.system.user.domain.QSystemUserCompanyRole;
 import com.querydsl.core.types.Projections;

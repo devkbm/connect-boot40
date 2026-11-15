@@ -1,4 +1,4 @@
-package com.like.system.user.adapter.in.web;
+package com.like.system.user.adapter.in.web.query;
 
 import java.time.LocalDateTime;
 
