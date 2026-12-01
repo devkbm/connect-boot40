@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 
 import com.like.hrm.staff.application.port.in.staff.dutyresponsibility.select.StaffDutyResponsibilitySelectDTO;
 import com.like.hrm.staff.application.port.in.staff.dutyresponsibility.select.StaffDutyResponsibilitySelectUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.dutyresponsibility.StaffDuty;
 
@@ -15,9 +15,9 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffDutyResponsibilitySelectService implements StaffDutyResponsibilitySelectUseCase {
 
-	StaffCommandDbPort dbPort;	
+	StaffPort dbPort;	
 	
-	StaffDutyResponsibilitySelectService(StaffCommandDbPort dbPort) {
+	StaffDutyResponsibilitySelectService(StaffPort dbPort) {
 		this.dbPort = dbPort;		
 	}
 

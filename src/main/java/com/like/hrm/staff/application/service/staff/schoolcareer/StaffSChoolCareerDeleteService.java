@@ -4,7 +4,7 @@ import org.jmolecules.architecture.hexagonal.Application;
 import org.springframework.stereotype.Service;
 
 import com.like.hrm.staff.application.port.in.staff.schoolcareer.delete.StaffSchoolCareerDeleteUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -13,9 +13,9 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffSChoolCareerDeleteService implements StaffSchoolCareerDeleteUseCase {
 
-	StaffCommandDbPort dbPort;
+	StaffPort dbPort;
 	
-	StaffSChoolCareerDeleteService(StaffCommandDbPort dbPort) {
+	StaffSChoolCareerDeleteService(StaffPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

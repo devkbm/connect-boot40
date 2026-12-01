@@ -8,8 +8,8 @@ import com.like.hrm.staff.application.port.in.staff.appointment.StaffAppointment
 import com.like.hrm.staff.application.port.in.staff.appointment.save.StaffAppointmentRecordDTO;
 import com.like.hrm.staff.application.port.in.staff.appointment.save.StaffAppointmentRecordDTOMapper;
 import com.like.hrm.staff.application.port.in.staff.appointment.save.StaffAppointmentSaveUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffAppointmentCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffAppointmentPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.appointment.AppointmentRecord;
 
@@ -20,14 +20,14 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffAppointmentSaveService implements StaffAppointmentSaveUseCase {
 
-	StaffCommandDbPort staffDbPort;
-	StaffAppointmentCommandDbPort appointmentDbPort;
+	StaffPort staffDbPort;
+	StaffAppointmentPort appointmentDbPort;
 	
 	StaffAppointmentApplyUseCase apply;
 	
 	StaffAppointmentSaveService(
-			StaffCommandDbPort staffDbPort, 
-			StaffAppointmentCommandDbPort appointmentDbPort,
+			StaffPort staffDbPort, 
+			StaffAppointmentPort appointmentDbPort,
 			StaffAppointmentApplyUseCase apply
 			) {
 		this.staffDbPort = staffDbPort;

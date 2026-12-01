@@ -6,8 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.like.hrm.staff.application.port.in.staff.family.save.StaffFamilySaveDTO;
 import com.like.hrm.staff.application.port.in.staff.family.save.StaffFamilySaveUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffFamilyCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
+import com.like.hrm.staff.application.port.out.staff.StaffFamilyPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.family.StaffFamily;
 import com.like.hrm.staff.domain.staff.family.StaffFamilyId;
@@ -19,10 +19,10 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffFamilySaveService implements StaffFamilySaveUseCase {
 
-	StaffCommandDbPort staffDbPort;
-	StaffFamilyCommandDbPort familyDbPort;
+	StaffPort staffDbPort;
+	StaffFamilyPort familyDbPort;
 	
-	StaffFamilySaveService(StaffCommandDbPort staffDbPort, StaffFamilyCommandDbPort familyDbPort) {
+	StaffFamilySaveService(StaffPort staffDbPort, StaffFamilyPort familyDbPort) {
 		this.staffDbPort = staffDbPort;
 		this.familyDbPort = familyDbPort;
 	}

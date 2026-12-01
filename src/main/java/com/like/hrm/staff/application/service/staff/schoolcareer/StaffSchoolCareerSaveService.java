@@ -6,8 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.like.hrm.staff.application.port.in.staff.schoolcareer.save.StaffSchoolCareerSaveDTO;
 import com.like.hrm.staff.application.port.in.staff.schoolcareer.save.StaffSchoolCareerSaveUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffSchoolCareerCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
+import com.like.hrm.staff.application.port.out.staff.StaffSchoolCareerPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.schoolcareer.StaffSchoolCareer;
 import com.like.hrm.staff.domain.staff.schoolcareer.StaffSchoolCareerId;
@@ -19,10 +19,10 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffSchoolCareerSaveService implements StaffSchoolCareerSaveUseCase {
 
-	StaffCommandDbPort staffDbPort;
-	StaffSchoolCareerCommandDbPort schoolCareerDbPort;
+	StaffPort staffDbPort;
+	StaffSchoolCareerPort schoolCareerDbPort;
 	
-	StaffSchoolCareerSaveService(StaffCommandDbPort staffDbPort, StaffSchoolCareerCommandDbPort schoolCareerDbPort) {
+	StaffSchoolCareerSaveService(StaffPort staffDbPort, StaffSchoolCareerPort schoolCareerDbPort) {
 		this.staffDbPort = staffDbPort;
 		this.schoolCareerDbPort = schoolCareerDbPort;
 	}

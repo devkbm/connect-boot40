@@ -8,7 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.like.system.user.application.port.in.password.SystemUserPasswordChangeDTO;
 import com.like.system.user.application.port.in.password.SystemUserPasswordChangeUseCase;
 import com.like.system.user.application.port.in.password.SystemUserPasswordInitUseCase;
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 import com.like.system.user.domain.SystemUser;
 import com.like.system.user.domain.SystemUserPassword;
 
@@ -17,11 +17,11 @@ import com.like.system.user.domain.SystemUserPassword;
 @Service
 public class SystemUserPasswordService implements SystemUserPasswordChangeUseCase, SystemUserPasswordInitUseCase {
 
-	SystemUserCommandDbPort dbPort;
+	SystemUserPort dbPort;
 	PasswordEncoder passwordEncoder;
 	
 	SystemUserPasswordService(
-			SystemUserCommandDbPort dbPort,
+			SystemUserPort dbPort,
 			PasswordEncoder passwordEncoder
 			) {
 		this.dbPort = dbPort;		

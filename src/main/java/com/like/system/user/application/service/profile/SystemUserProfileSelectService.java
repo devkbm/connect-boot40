@@ -7,16 +7,16 @@ import com.like.system.user.application.port.in.profile.SystemUserProfileSelectD
 import com.like.system.user.application.port.in.profile.SystemUserProfileSelectDTOMapper;
 import com.like.system.user.application.port.in.profile.SystemUserProfileSelectSessionDTO;
 import com.like.system.user.application.port.in.profile.SystemUserProfileSelectUseCase;
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 import com.like.system.user.domain.SystemUser;
 
 @Application
 @Service
 public class SystemUserProfileSelectService implements SystemUserProfileSelectUseCase {
 
-	SystemUserCommandDbPort dbPort;	
+	SystemUserPort dbPort;	
 	
-	SystemUserProfileSelectService(SystemUserCommandDbPort dbPort) {
+	SystemUserProfileSelectService(SystemUserPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

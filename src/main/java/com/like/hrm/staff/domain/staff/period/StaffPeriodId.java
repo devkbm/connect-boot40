@@ -14,7 +14,7 @@ public class StaffPeriodId implements Serializable {
 	private static final long serialVersionUID = 1961973101886772836L;
 	
 	@Column(name="STAFF_ID")
-	Long staffId;
+	String staffId;
 	
 	@Column(name="PERIOD_TYPE_CD")
 	String periodType;
@@ -47,7 +47,7 @@ public class StaffPeriodId implements Serializable {
 	}
 	*/
 
-	public Long staffId() {
+	public String staffId() {
 		return staffId;
 	}
 

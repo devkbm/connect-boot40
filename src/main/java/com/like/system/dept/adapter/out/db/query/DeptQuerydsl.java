@@ -7,14 +7,11 @@ import java.util.List;
 import org.jmolecules.architecture.hexagonal.SecondaryAdapter;
 import org.springframework.stereotype.Repository;
 
-import com.like.system.dept.adapter.in.web.query.DeptQueryDTO;
-import com.like.system.dept.adapter.in.web.query.DeptQueryResultDTO;
-import com.like.system.dept.domain.QDept;
-
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
+import com.like.system.dept.domain.QDept;
 
 @SecondaryAdapter
 @Repository

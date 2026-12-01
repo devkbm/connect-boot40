@@ -11,7 +11,7 @@ import jakarta.persistence.Embeddable;
 public class ContactInfoId {
 
 	@Column(name="STAFF_ID")
-	Long staffId;
+	String staffId;
 			
 	@Column(name="CONTACT_TYPE", comment="유형")
 	String type;	
@@ -23,7 +23,7 @@ public class ContactInfoId {
 	
 	public ContactInfoId() {}
 
-	public Long staffId() {
+	public String staffId() {
 		return staffId;
 	}
 

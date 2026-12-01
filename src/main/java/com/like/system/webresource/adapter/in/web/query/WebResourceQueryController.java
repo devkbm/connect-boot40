@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.common.dto.HtmlSelectOptionRecord;
-import com.like.system.webresource.adapter.out.db.querydsl.WebResourceQuerydsl;
+import com.like.system.webresource.adapter.out.query.WebResourceQueryDTO;
+import com.like.system.webresource.adapter.out.query.WebResourceQueryResultDTO;
+import com.like.system.webresource.adapter.out.query.WebResourceQuerydsl;
 import com.like.system.webresource.domain.WebResourceType;
 
 @PrimaryAdapter

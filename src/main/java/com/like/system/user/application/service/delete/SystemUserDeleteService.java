@@ -5,16 +5,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.like.system.user.application.port.in.delete.SystemUserDeleteUseCase;
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 
 @Transactional
 @Application
 @Service
 public class SystemUserDeleteService implements SystemUserDeleteUseCase {
 
-	SystemUserCommandDbPort port;
+	SystemUserPort port;
 	
-	SystemUserDeleteService(SystemUserCommandDbPort port) {
+	SystemUserDeleteService(SystemUserPort port) {
 		this.port = port;
 	}	
 

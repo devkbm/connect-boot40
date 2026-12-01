@@ -12,9 +12,9 @@ import com.like.system.dept.application.port.out.DeptCommandDbPort;
 import com.like.system.dept.domain.Dept;
 import com.like.system.user.application.port.in.save.SystemUserSaveDTO;
 import com.like.system.user.application.port.in.save.SystemUserSaveUseCase;
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
-import com.like.system.user.application.port.out.SystemUserCompanyCommandDbPort;
-import com.like.system.user.application.port.out.SystemUserRoleCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
+import com.like.system.user.application.port.out.SystemUserCompanyPort;
+import com.like.system.user.application.port.out.SystemUserRolePort;
 import com.like.system.user.domain.SystemUser;
 import com.like.system.user.domain.SystemUserCompany;
 import com.like.system.user.domain.SystemUserCompanyRole;
@@ -25,16 +25,16 @@ import com.like.system.user.domain.SystemUserPassword;
 @Service
 public class SystemUserSaveService implements SystemUserSaveUseCase {
 
-	SystemUserCommandDbPort dbPort;		
-	SystemUserRoleCommandDbPort userRoleDbPort;
-	SystemUserCompanyCommandDbPort userCompanyDbPort;
+	SystemUserPort dbPort;		
+	SystemUserRolePort userRoleDbPort;
+	SystemUserCompanyPort userCompanyDbPort;
 	DeptCommandDbPort deptDbPort;
 	PasswordEncoder passwordEncoder;
 	
 	SystemUserSaveService(
-			SystemUserCommandDbPort dbPort,						  
-			SystemUserRoleCommandDbPort userRoleDbPort,
-			SystemUserCompanyCommandDbPort userCompanyDbPort, 
+			SystemUserPort dbPort,						  
+			SystemUserRolePort userRoleDbPort,
+			SystemUserCompanyPort userCompanyDbPort, 
 			DeptCommandDbPort deptDbPort,
 			PasswordEncoder passwordEncoder
 			) {

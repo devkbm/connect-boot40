@@ -18,7 +18,7 @@ import com.like.cooperation.team.application.port.in.query.TeamQueryUseCase;
 import com.like.cooperation.team.domain.TeamMember;
 import com.like.core.message.MessageUtil;
 import com.like.core.web.response.ApiResponseList;
-import com.like.system.user.adapter.in.web.query.SystemUserQueryDTO;
+import com.like.system.user.adapter.out.query.mybatis.SystemUserQueryDTO;
 
 @RestController
 public class TeamQueryController {

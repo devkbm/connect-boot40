@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 import com.like.hrm.staff.application.port.in.staff.contact.save.StaffContactSaveDTO;
 import com.like.hrm.staff.application.port.in.staff.contact.save.StaffContactSaveDTOMapper;
 import com.like.hrm.staff.application.port.in.staff.contact.save.StaffContractSaveUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffContactInfoCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
+import com.like.hrm.staff.application.port.out.staff.StaffContactInfoPort;
 import com.like.hrm.staff.domain.staff.Staff;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -16,10 +16,10 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffContractSaveService implements StaffContractSaveUseCase {
 
-	StaffContactInfoCommandDbPort dbPort;
-	StaffCommandDbPort staffDbPort;	
+	StaffContactInfoPort dbPort;
+	StaffPort staffDbPort;	
 	
-	StaffContractSaveService(StaffContactInfoCommandDbPort dbPort, StaffCommandDbPort staffDbPort) {		
+	StaffContractSaveService(StaffContactInfoPort dbPort, StaffPort staffDbPort) {		
 		this.dbPort = dbPort;
 		this.staffDbPort = staffDbPort;
 	}

@@ -4,14 +4,14 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 
 @Service
 public class SystemUserDTOSelectService implements SystemUserDTOSelectUseCase {
 
-	SystemUserCommandDbPort dbPort;
+	SystemUserPort dbPort;
 	
-	SystemUserDTOSelectService(SystemUserCommandDbPort dbPort) {
+	SystemUserDTOSelectService(SystemUserPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

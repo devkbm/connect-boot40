@@ -6,7 +6,7 @@ import org.jmolecules.architecture.hexagonal.Application;
 import org.springframework.stereotype.Service;
 
 
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 import com.like.system.user.domain.SystemUser;
 
 import com.like.system.menu_role.export.MenuHierarchyByRolesSelectUseCase;
@@ -16,11 +16,11 @@ import com.like.system.menu_role.export.MenuHierarchyNgZorroDTO;
 @Service
 public class SystemUserMenuHierarchyQueryService {
 	
-	SystemUserCommandDbPort dbPort;
+	SystemUserPort dbPort;
 	MenuHierarchyByRolesSelectUseCase menuHierarchySelectUseCase;	
 	
 	SystemUserMenuHierarchyQueryService(
-			SystemUserCommandDbPort dbPort,
+			SystemUserPort dbPort,
 			MenuHierarchyByRolesSelectUseCase menuHierarchySelectUseCase
 			) {
 		this.dbPort = dbPort;

@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.like.system.menu_role.adapter.in.web.menu.MenuGroupQueryDTO;
-import com.like.system.menu_role.adapter.in.web.menu.MenuGroupQueryResultDTO;
+import com.like.system.menu_role.adapter.in.web.menu.query.MenuGroupQueryDTO;
+import com.like.system.menu_role.adapter.in.web.menu.query.MenuGroupQueryResultDTO;
 import com.like.system.menu_role.domain.menu.QMenuGroup;
 import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.Expressions;

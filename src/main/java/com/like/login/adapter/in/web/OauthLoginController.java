@@ -42,16 +42,16 @@ public class OauthLoginController {
 	 
 	private OAuth2AuthorizedClientService authorizedClientService;
 	
-    private RestTemplateBuilder restTemplateBuilder;
+    //private RestTemplateBuilder restTemplateBuilder;
     
     public OauthLoginController(
     		SystemUserSelectService userService,
-    		OAuth2AuthorizedClientService authorizedClientService,
-    		RestTemplateBuilder restTemplateBuilder
+    		OAuth2AuthorizedClientService authorizedClientService
+    		////RestTemplateBuilder restTemplateBuilder
     		) {
     	this.userService = userService;
     	this.authorizedClientService = authorizedClientService;
-    	this.restTemplateBuilder = restTemplateBuilder;    	
+    	//this.restTemplateBuilder = restTemplateBuilder;    	
     }
 
     // TEST URL 
@@ -60,6 +60,7 @@ public class OauthLoginController {
     // http://localhost:8090/oauth2/authorization/google
     @PostMapping("/api/system/user/login-oauth")
     public void oAuthLogin() {
+    	/*
     	RestTemplate restTemplate = this.restTemplateBuilder.build();
     	
     	UriComponents complexUrl = UriComponentsBuilder
@@ -68,12 +69,14 @@ public class OauthLoginController {
                 .queryParam("https://accounts.google.com/o/oauth2/auth", "한글이름")
                 .queryParam("userId", "dailyCode")
                 .encode().build();
+                */
     	
     }
     
     
     @GetMapping("/ex")
     public ModelAndView exRedirect1() {
+    	/*
 		RestTemplate restTemplate = this.restTemplateBuilder.build();
 		
 		String msg = restTemplate.getForObject("https://accounts.google.com/o/oauth2/v2/auth?\r\n" + 
@@ -86,6 +89,7 @@ public class OauthLoginController {
 				"		client_id=497322312042-mstkseqfmr5t8r7nch5bp17r9lh5eoen.apps.googleusercontent.com", String.class);
 		
 		log.info(msg);
+		*/
 		
         return new ModelAndView("redirect:http://localhost:8090/oauth2/authorization/google");
     }       

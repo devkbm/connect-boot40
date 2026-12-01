@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.like.system.dept.adapter.out.db.query.DeptQueryDTO;
+import com.like.system.dept.adapter.out.db.query.DeptQueryResultDTO;
 import com.like.system.dept.adapter.out.db.query.DeptQuerydsl;
 
 import lombok.extern.slf4j.Slf4j;

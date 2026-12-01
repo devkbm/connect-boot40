@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import com.like.system.webresource.application.port.in.save.WebResourceSaveUseCase;
 import com.like.system.webresource.application.port.in.save.WebResourceSaveDTO;
 import com.like.system.webresource.application.port.in.save.WebResourceSaveDTOMapper;
-import com.like.system.webresource.application.port.out.WebResourceCommandDbPort;
+import com.like.system.webresource.application.port.out.WebResourcePort;
 import com.like.system.webresource.domain.WebResource;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -15,9 +15,9 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class WebResourceSaveService implements WebResourceSaveUseCase {
 
-	WebResourceCommandDbPort port;
+	WebResourcePort port;
 	
-	WebResourceSaveService(WebResourceCommandDbPort port) {
+	WebResourceSaveService(WebResourcePort port) {
 		this.port = port;
 	}
 	

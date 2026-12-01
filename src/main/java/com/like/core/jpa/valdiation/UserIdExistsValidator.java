@@ -5,16 +5,16 @@ import jakarta.validation.ConstraintValidatorContext;
 
 import org.springframework.stereotype.Component;
 
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 import com.like.system.user.domain.SystemUser;
 import com.like.system.user.domain.SystemUserId;
 
 @Component
 public class UserIdExistsValidator implements ConstraintValidator<UserIdExists, SystemUserId> {
 	
-	private SystemUserCommandDbPort userService;
+	private SystemUserPort userService;
 	
-	public UserIdExistsValidator(SystemUserCommandDbPort userService) {
+	public UserIdExistsValidator(SystemUserPort userService) {
 		this.userService = userService;
 	}
 	

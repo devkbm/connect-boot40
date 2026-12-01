@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.like.system.user.application.port.in.image.SystemUserImageUploadUseCase;
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 import com.like.system.user.domain.SystemUser;
 
 @Transactional
@@ -16,9 +16,9 @@ import com.like.system.user.domain.SystemUser;
 @Service
 public class SystemUserImageUploadService implements SystemUserImageUploadUseCase {
 
-	SystemUserCommandDbPort port;
+	SystemUserPort port;
 	
-	SystemUserImageUploadService(SystemUserCommandDbPort port) {
+	SystemUserImageUploadService(SystemUserPort port) {
 		this.port = port;		
 	}	
 

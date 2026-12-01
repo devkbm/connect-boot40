@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.like.system.webresource.adapter.out.db.querydsl.WebResourceSelect;
+import com.like.system.webresource.adapter.out.query.WebResourceSelect;
 
 @PrimaryAdapter
 @RestController

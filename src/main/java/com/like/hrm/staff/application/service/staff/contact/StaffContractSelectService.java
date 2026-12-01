@@ -6,16 +6,16 @@ import org.springframework.stereotype.Service;
 import com.like.hrm.staff.application.port.in.staff.contact.select.StaffContactSelectDTO;
 import com.like.hrm.staff.application.port.in.staff.contact.select.StaffContactSelectDTOMapper;
 import com.like.hrm.staff.application.port.in.staff.contact.select.StaffContractSelectUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 
 @Application
 @Service
 public class StaffContractSelectService implements StaffContractSelectUseCase {
 
-	StaffCommandDbPort dbPort;
+	StaffPort dbPort;
 	
-	StaffContractSelectService(StaffCommandDbPort dbPort) {
+	StaffContractSelectService(StaffPort dbPort) {
 		this.dbPort = dbPort;
 	}
 

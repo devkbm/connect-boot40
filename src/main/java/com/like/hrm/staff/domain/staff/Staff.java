@@ -26,7 +26,6 @@ import com.like.hrm.staff.domain.staff.period.StaffPeriod;
 import com.like.hrm.staff.domain.staff.period.StaffPeriodList;
 import com.like.hrm.staff.domain.staff.schoolcareer.StaffSchoolCareerList;
 
-import io.hypersistence.utils.hibernate.id.Tsid;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,8 +33,7 @@ import lombok.experimental.Accessors;
 
 /**
  * <p> 직원정보 </p>
- *  - 입사, 퇴사시 마다 SEQ 증가
- *  - 다른 기관으로 파견시 처리는?? 
+ *  - 재입사시 
  */
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Accessors(fluent = true) @Getter
@@ -51,24 +49,23 @@ public class Staff extends AbstractAuditEntity implements Serializable {
 	@JoinColumn(name = "PERSON_ID", nullable=false, insertable=false, updatable=false)
 	Person person;
 	
-	@Id
-	@Tsid
+	@Id	
 	@Column(name="STAFF_ID")
-	Long id;
+	String id;
+			
+	@Column(name="ORG_CD")
+	String companyCode;
 	
 	@Column(name="STAFF_NO")
 	String staffNo;
 	
-	@Column(name="SEQ")
-	Long seq;
-	
-	@Column(name="ORG_CD")
-	String companyCode;
+	@Column(name="STAFF_NAME", comment="직원명")
+	String name;	
 												
-	@Column(name="JOIN_COMP_DT", comment="입사일")
+	@Column(name="JOIN_DT", comment="입사일")
 	LocalDate joinDate;
 		
-	@Column(name="RETIRE_COMP_DT", comment="퇴사일")
+	@Column(name="RETIRE_DT", comment="퇴사일")
 	LocalDate retireDate;
 	
 	@Column(name="STAFF_YN") 
@@ -105,12 +102,13 @@ public class Staff extends AbstractAuditEntity implements Serializable {
 			Person person,
 			String companyCode, 
 			StaffNoCreateStrategy strategy,
-			Long seq
+			String name
 			) {
 		this.person 		= person;
+		this.id				= companyCode + strategy.create(); 
 		this.companyCode	= companyCode;
 		this.staffNo 		= strategy.create();
-		this.seq			= seq;
+		this.name			= name;
 	}	
 									
 	public void changeImagePath(String imagePath) {

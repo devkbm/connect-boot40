@@ -14,7 +14,7 @@ public class StaffLicenseId implements Serializable {
 	private static final long serialVersionUID = -2126754308967909563L;
 
 	@Column(name="STAFF_ID")
-	Long staffId;
+	String staffId;
 			
 	@Column(name="SEQ", comment="등록순번")
 	Long seq;
@@ -34,7 +34,7 @@ public class StaffLicenseId implements Serializable {
 	}
 	*/
 
-	public Long staffId() {
+	public String staffId() {
 		return staffId;
 	}
 

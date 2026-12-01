@@ -5,8 +5,8 @@ import org.springframework.stereotype.Service;
 
 import com.like.hrm.staff.application.port.in.staff.StaffCreateDTO;
 import com.like.hrm.staff.application.port.in.staff.StaffCreateUseCase;
-import com.like.hrm.staff.application.port.out.staff.PersonCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.PersonPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.StaffName;
 import com.like.hrm.staff.domain.staff.StaffNoCreateStrategy;
@@ -17,10 +17,10 @@ import jakarta.persistence.EntityExistsException;
 @Service
 public class StaffCreateService implements StaffCreateUseCase {
 
-	PersonCommandDbPort personDbPort;
-	StaffCommandDbPort staffDbPort;
+	PersonPort personDbPort;
+	StaffPort staffDbPort;
 	
-	StaffCreateService(PersonCommandDbPort personDbPort, StaffCommandDbPort staffDbPort) {
+	StaffCreateService(PersonPort personDbPort, StaffPort staffDbPort) {
 		this.personDbPort = personDbPort;
 		this.staffDbPort = staffDbPort;
 	}

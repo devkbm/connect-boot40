@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 
 import com.like.hrm.staff.application.port.in.staff.family.select.StaffFamilySelectDTO;
 import com.like.hrm.staff.application.port.in.staff.family.select.StaffFamilySelectUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -14,9 +14,9 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffFamilySelectService implements StaffFamilySelectUseCase {
 
-	StaffCommandDbPort dbPort;
+	StaffPort dbPort;
 	
-	StaffFamilySelectService(StaffCommandDbPort dbPort) {
+	StaffFamilySelectService(StaffPort dbPort) {
 		this.dbPort = dbPort;
 	}
 

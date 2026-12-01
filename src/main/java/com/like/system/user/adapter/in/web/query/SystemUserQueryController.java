@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.system.user.adapter.out.db.mybatis.SystemUserMapper;
+import com.like.system.user.adapter.out.query.mybatis.SystemUserMapper;
+import com.like.system.user.adapter.out.query.mybatis.SystemUserQueryDTO;
+import com.like.system.user.adapter.out.query.mybatis.SystemUserQueryResultDTO;
 
 @PrimaryAdapter
 @RestController

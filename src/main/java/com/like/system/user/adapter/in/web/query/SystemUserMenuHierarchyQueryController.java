@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.core.message.MessageUtil;
-import com.like.system.menu_role.export.MenuHierarchyNgZorroDTO;
+
 import com.like.system.user.adapter.out.query.SystemUserMenuHierarchyQueryService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -33,7 +33,7 @@ public class SystemUserMenuHierarchyQueryController {
 		
 		log.info("companyCode : "+ companyCode);
 		log.info("menuGroupCode : "+ menuGroupCode);
-		List<MenuHierarchyNgZorroDTO> menuGroup = useCase.select(companyCode, userId, menuGroupCode); 										
+		List<?> menuGroup = useCase.select(companyCode, userId, menuGroupCode); 										
 		
 		return toList(menuGroup, MessageUtil.getQueryMessage(menuGroup.size()));
 	}

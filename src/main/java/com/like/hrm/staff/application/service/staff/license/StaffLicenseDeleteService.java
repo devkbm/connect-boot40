@@ -4,7 +4,7 @@ import org.jmolecules.architecture.hexagonal.Application;
 import org.springframework.stereotype.Service;
 
 import com.like.hrm.staff.application.port.in.staff.license.delete.StaffLicenseDeleteUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
 import com.like.hrm.staff.domain.staff.Staff;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -13,9 +13,9 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffLicenseDeleteService implements StaffLicenseDeleteUseCase {
 
-	StaffCommandDbPort dbPort;
+	StaffPort dbPort;
 	
-	StaffLicenseDeleteService(StaffCommandDbPort dbPort) {
+	StaffLicenseDeleteService(StaffPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

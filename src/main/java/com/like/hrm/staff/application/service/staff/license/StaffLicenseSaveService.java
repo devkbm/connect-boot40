@@ -6,8 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.like.hrm.staff.application.port.in.staff.license.save.StaffLicenseSaveDTO;
 import com.like.hrm.staff.application.port.in.staff.license.save.StaffLicenseSaveUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffLicenseCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
+import com.like.hrm.staff.application.port.out.staff.StaffLicensePort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.license.StaffLicense;
 import com.like.hrm.staff.domain.staff.license.StaffLicenseId;
@@ -19,10 +19,10 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffLicenseSaveService implements StaffLicenseSaveUseCase {
 
-	StaffCommandDbPort staffDbPort;
-	StaffLicenseCommandDbPort licenseDbPort;
+	StaffPort staffDbPort;
+	StaffLicensePort licenseDbPort;
 	
-	StaffLicenseSaveService(StaffCommandDbPort staffDbPort, StaffLicenseCommandDbPort licenseDbPort) {
+	StaffLicenseSaveService(StaffPort staffDbPort, StaffLicensePort licenseDbPort) {
 		this.staffDbPort = staffDbPort;
 		this.licenseDbPort = licenseDbPort;
 	}

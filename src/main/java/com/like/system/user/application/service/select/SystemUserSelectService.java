@@ -6,15 +6,15 @@ import org.springframework.stereotype.Service;
 import com.like.system.user.application.port.in.select.SystemUserSelectDTO;
 import com.like.system.user.application.port.in.select.SystemUserSelectDTOMapper;
 import com.like.system.user.application.port.in.select.SystemUserSelectUseCase;
-import com.like.system.user.application.port.out.SystemUserCommandDbPort;
+import com.like.system.user.application.port.out.SystemUserPort;
 
 @Application
 @Service
 public class SystemUserSelectService implements SystemUserSelectUseCase {
 
-	SystemUserCommandDbPort dbPort;
+	SystemUserPort dbPort;
 	
-	SystemUserSelectService(SystemUserCommandDbPort dbPort) {
+	SystemUserSelectService(SystemUserPort dbPort) {
 		this.dbPort = dbPort;
 	}	
 

@@ -6,9 +6,9 @@ import org.springframework.stereotype.Service;
 import com.like.hrm.hrmcode.application.dto.hrmcode.HrmCodeSelectDTO;
 import com.like.hrm.hrmcode.application.port.in.hrmcode.HrmCodeSelectUseCase;
 import com.like.hrm.staff.application.port.in.staff.appointment.StaffAppointmentApplyUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffAppointmentCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffPeriodCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffAppointmentPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPeriodPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.appointment.AppointmentRecord;
 import com.like.hrm.staff.domain.staff.period.StaffPeriod;
@@ -19,15 +19,15 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class AppointmentProcessor implements StaffAppointmentApplyUseCase {
 	
-	StaffCommandDbPort staffDbPort;
-	StaffAppointmentCommandDbPort appointmentDbPort;
-	StaffPeriodCommandDbPort periodDbPort;
+	StaffPort staffDbPort;
+	StaffAppointmentPort appointmentDbPort;
+	StaffPeriodPort periodDbPort;
 	HrmCodeSelectUseCase hrmCode;
 	
 	AppointmentProcessor(
-			StaffCommandDbPort staffDbPort,
-			StaffAppointmentCommandDbPort appointmentDbPort,
-			StaffPeriodCommandDbPort periodDbPort,
+			StaffPort staffDbPort,
+			StaffAppointmentPort appointmentDbPort,
+			StaffPeriodPort periodDbPort,
 			HrmCodeSelectUseCase hrmCode
 			) {
 		this.staffDbPort = staffDbPort;

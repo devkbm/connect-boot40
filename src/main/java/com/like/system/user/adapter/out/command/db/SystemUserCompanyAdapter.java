@@ -1,0 +1,38 @@
+package com.like.system.user.adapter.out.command.db;
+
+import java.util.Optional;
+
+import org.jmolecules.architecture.hexagonal.SecondaryAdapter;
+import org.springframework.stereotype.Repository;
+
+import com.like.system.user.adapter.out.command.db.data.SystemUserCompanyRepository;
+import com.like.system.user.application.port.out.SystemUserCompanyPort;
+import com.like.system.user.domain.SystemUserCompany;
+import com.like.system.user.domain.SystemUserCompanyId;
+
+@SecondaryAdapter
+@Repository
+public class SystemUserCompanyAdapter implements SystemUserCompanyPort {
+
+	SystemUserCompanyRepository repository;
+	
+	SystemUserCompanyAdapter(SystemUserCompanyRepository repository) {
+		this.repository = repository;			
+	}
+	
+	@Override
+	public Optional<SystemUserCompany> find(SystemUserCompanyId id) {
+		return this.repository.findById(id);
+	}
+
+	@Override
+	public void save(SystemUserCompany entity) {
+		this.repository.save(entity);		
+	}
+
+	@Override
+	public void delete(SystemUserCompanyId id) {
+		this.repository.deleteById(id);		
+	}
+
+}

@@ -6,8 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.like.hrm.staff.application.port.in.staff.dutyresponsibility.save.StaffDutyResponsibilitySaveDTO;
 import com.like.hrm.staff.application.port.in.staff.dutyresponsibility.save.StaffDutyResponsibilitySaveUseCase;
-import com.like.hrm.staff.application.port.out.staff.StaffCommandDbPort;
-import com.like.hrm.staff.application.port.out.staff.StaffDutyResponsibilityCommandDbPort;
+import com.like.hrm.staff.application.port.out.staff.StaffPort;
+import com.like.hrm.staff.application.port.out.staff.StaffDutyResponsibilityPort;
 import com.like.hrm.staff.domain.staff.Staff;
 import com.like.hrm.staff.domain.staff.dutyresponsibility.StaffDuty;
 import com.like.hrm.staff.domain.staff.dutyresponsibility.StaffDutyId;
@@ -19,10 +19,10 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class StaffDutyResponsibilitySaveService implements StaffDutyResponsibilitySaveUseCase {
 
-	StaffCommandDbPort staffDbPort;
-	StaffDutyResponsibilityCommandDbPort dutyDbPort;
+	StaffPort staffDbPort;
+	StaffDutyResponsibilityPort dutyDbPort;
 	
-	StaffDutyResponsibilitySaveService(StaffCommandDbPort staffDbPort, StaffDutyResponsibilityCommandDbPort dutyDbPort) {
+	StaffDutyResponsibilitySaveService(StaffPort staffDbPort, StaffDutyResponsibilityPort dutyDbPort) {
 		this.staffDbPort = staffDbPort;
 		this.dutyDbPort = dutyDbPort;
 	}
