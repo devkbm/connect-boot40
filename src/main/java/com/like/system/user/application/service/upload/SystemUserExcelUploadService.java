@@ -7,7 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import com.like.system.dept.application.port.out.DeptCommandDbPort;
+import com.like.system.dept.application.port.out.DeptPort;
 import com.like.system.dept.domain.Dept;
 import com.like.system.user.application.port.in.upload.SystemUserExcelUploadUseCase;
 import com.like.system.user.application.port.in.upload.SystemUserExcelUploadDTO2;
@@ -26,14 +26,14 @@ public class SystemUserExcelUploadService implements SystemUserExcelUploadUseCas
 	SystemUserPort dbPort;		
 	SystemUserRolePort userRoleDbPort;
 	SystemUserCompanyPort userCompanyDbPort;
-	DeptCommandDbPort deptDbPort;
+	DeptPort deptDbPort;
 	PasswordEncoder passwordEncoder;
 	
 	SystemUserExcelUploadService(
 			SystemUserPort dbPort,						  
 			SystemUserRolePort userRoleDbPort,
 			SystemUserCompanyPort userCompanyDbPort, 
-			DeptCommandDbPort deptDbPort,
+			DeptPort deptDbPort,
 			PasswordEncoder passwordEncoder
 			) {
 		this.dbPort = dbPort;		

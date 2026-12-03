@@ -8,16 +8,16 @@ import org.springframework.stereotype.Service;
 import com.like.system.holiday.application.port.in.save.HolidaySaveDTO;
 import com.like.system.holiday.application.port.in.save.HolidaySaveDTOMapper;
 import com.like.system.holiday.application.port.in.save.HolidaySaveUseCase;
-import com.like.system.holiday.application.port.out.HolidayCommandDbPort;
+import com.like.system.holiday.application.port.out.HolidayPort;
 import com.like.system.holiday.domain.Holiday;
 
 @Application
 @Service
 public class HolidaySaveService implements HolidaySaveUseCase {
 
-	HolidayCommandDbPort dbPort;
+	HolidayPort dbPort;
 	
-	public HolidaySaveService(HolidayCommandDbPort dbPort) {
+	public HolidaySaveService(HolidayPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

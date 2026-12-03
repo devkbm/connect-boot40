@@ -6,15 +6,15 @@ import org.jmolecules.architecture.hexagonal.Application;
 import org.springframework.stereotype.Service;
 
 import com.like.system.holiday.application.port.in.delete.HolidayDeleteUseCase;
-import com.like.system.holiday.application.port.out.HolidayCommandDbPort;
+import com.like.system.holiday.application.port.out.HolidayPort;
 
 @Application
 @Service
 public class HolidayDeleteService implements HolidayDeleteUseCase {
 
-	HolidayCommandDbPort dbPort;
+	HolidayPort dbPort;
 	
-	public HolidayDeleteService(HolidayCommandDbPort dbPort) {
+	public HolidayDeleteService(HolidayPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

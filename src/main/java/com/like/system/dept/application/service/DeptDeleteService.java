@@ -3,15 +3,15 @@ package com.like.system.dept.application.service;
 import org.springframework.stereotype.Service;
 
 import com.like.system.dept.application.port.in.delete.DeptDeleteUseCase;
-import com.like.system.dept.application.port.out.DeptCommandDbPort;
+import com.like.system.dept.application.port.out.DeptPort;
 
 
 @Service
 public class DeptDeleteService implements DeptDeleteUseCase {
 
-	DeptCommandDbPort dbPort;
+	DeptPort dbPort;
 	
-	public DeptDeleteService(DeptCommandDbPort dbPort) {
+	public DeptDeleteService(DeptPort dbPort) {
 		this.dbPort = dbPort;
 	}			
 

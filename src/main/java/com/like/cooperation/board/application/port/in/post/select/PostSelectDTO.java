@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.like.cooperation.board.adapter.out.file.PostAttachedFileServerRepository;
+import com.like.cooperation.board.adapter.out.command.file.PostAttachedFileServerRepository;
 import com.like.cooperation.board.domain.post.PostAttachedFile;
 
 import lombok.AllArgsConstructor;

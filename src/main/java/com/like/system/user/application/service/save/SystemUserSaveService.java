@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import com.like.system.dept.application.port.out.DeptCommandDbPort;
+import com.like.system.dept.application.port.out.DeptPort;
 import com.like.system.dept.domain.Dept;
 import com.like.system.user.application.port.in.save.SystemUserSaveDTO;
 import com.like.system.user.application.port.in.save.SystemUserSaveUseCase;
@@ -28,14 +28,14 @@ public class SystemUserSaveService implements SystemUserSaveUseCase {
 	SystemUserPort dbPort;		
 	SystemUserRolePort userRoleDbPort;
 	SystemUserCompanyPort userCompanyDbPort;
-	DeptCommandDbPort deptDbPort;
+	DeptPort deptDbPort;
 	PasswordEncoder passwordEncoder;
 	
 	SystemUserSaveService(
 			SystemUserPort dbPort,						  
 			SystemUserRolePort userRoleDbPort,
 			SystemUserCompanyPort userCompanyDbPort, 
-			DeptCommandDbPort deptDbPort,
+			DeptPort deptDbPort,
 			PasswordEncoder passwordEncoder
 			) {
 		this.dbPort = dbPort;		

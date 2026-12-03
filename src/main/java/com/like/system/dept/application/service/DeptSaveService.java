@@ -5,15 +5,15 @@ import org.springframework.stereotype.Service;
 import com.like.system.dept.application.port.in.save.DeptSaveDTO;
 import com.like.system.dept.application.port.in.save.DeptSaveDTOMapper;
 import com.like.system.dept.application.port.in.save.DeptSaveUseCase;
-import com.like.system.dept.application.port.out.DeptCommandDbPort;
+import com.like.system.dept.application.port.out.DeptPort;
 import com.like.system.dept.domain.Dept;
 
 @Service
 public class DeptSaveService implements DeptSaveUseCase {
 
-	DeptCommandDbPort dbPort;
+	DeptPort dbPort;
 	
-	DeptSaveService(DeptCommandDbPort dbPort) {
+	DeptSaveService(DeptPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

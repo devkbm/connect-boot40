@@ -5,8 +5,8 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.like.hrm.hrmcode.domain.QHrmCode;
-import com.like.hrm.staff.adapter.in.web.command.StaffSelectDTO;
-import com.like.hrm.staff.adapter.in.web.query.StaffCurrentAppointmentQueryResultDTO;
+import com.like.hrm.staff.adapter.in.command.rest.StaffSelectDTO;
+import com.like.hrm.staff.adapter.in.query.rest.StaffCurrentAppointmentQueryResultDTO;
 import com.like.hrm.staff.domain.staff.QPerson;
 import com.like.hrm.staff.domain.staff.QStaff;
 import com.like.system.dept.domain.QDept;

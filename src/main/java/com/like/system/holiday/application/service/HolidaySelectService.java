@@ -8,15 +8,15 @@ import org.springframework.stereotype.Service;
 import com.like.system.holiday.application.port.in.select.HolidaySelectDTO;
 import com.like.system.holiday.application.port.in.select.HolidaySelectDTOMapper;
 import com.like.system.holiday.application.port.in.select.HolidaySelectUseCase;
-import com.like.system.holiday.application.port.out.HolidayCommandDbPort;
+import com.like.system.holiday.application.port.out.HolidayPort;
 
 @Application
 @Service
 public class HolidaySelectService implements HolidaySelectUseCase {
 
-	HolidayCommandDbPort dbPort;
+	HolidayPort dbPort;
 	
-	public HolidaySelectService(HolidayCommandDbPort dbPort) {
+	public HolidaySelectService(HolidayPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

@@ -1,0 +1,64 @@
+package com.like.system.menu_role.adapter.out.query.db.role;
+
+import static org.springframework.util.StringUtils.hasText;
+
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+
+import com.like.system.menu_role.adapter.out.command.db.role.entity.QRoleJpaEntity;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Projections;
+import com.querydsl.jpa.impl.JPAQueryFactory;
+
+
+@Repository
+public class RoleQuerydsl {
+
+	private JPAQueryFactory queryFactory;
+	private final QRoleJpaEntity qEntity = QRoleJpaEntity.roleJpaEntity;	
+	
+	public RoleQuerydsl(JPAQueryFactory queryFactory) {
+		this.queryFactory = queryFactory;		
+	}
+	
+	public List<RoleQueryResultDTO> getRoleList(RoleQueryDTO dto) {		
+		
+		return queryFactory
+				.select(Projections.fields(RoleQueryResultDTO.class,
+						qEntity.modifiedAppUrl.as("clientAppUrl"),
+						qEntity.id.companyCode.as("companyCode"),
+						qEntity.id.roleCode.as("roleCode"),
+						qEntity.roleName,
+						qEntity.description,
+						qEntity.menuGroupCode
+						)
+				)
+				.from(qEntity)
+				.where(toPredicate(dto))
+				.fetch();
+		
+	}
+	
+	public BooleanBuilder toPredicate(RoleQueryDTO dto) {
+		BooleanBuilder builder = new BooleanBuilder();
+		QRoleJpaEntity qType = QRoleJpaEntity.roleJpaEntity;
+			
+		builder.and(qType.id.companyCode.eq(dto.companyCode()));
+		
+		if (hasText(dto.roleCode())) {
+			builder.and(qType.id.roleCode.like("%"+dto.roleCode()+"%"));
+		}
+		
+		if (hasText(dto.description())) {
+			builder.and(qType.description.like("%"+dto.description()+"%"));
+		}
+		
+		if (hasText(dto.menuGroupCode())) {
+			builder.and(qType.menuGroupCode.eq(dto.menuGroupCode()));
+		}
+		
+		return builder;
+	}
+
+}

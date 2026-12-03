@@ -11,16 +11,16 @@ import org.springframework.stereotype.Service;
 import com.like.system.holiday.domain.HolidayInfo;
 import com.like.system.holiday.domain.HolidayInfoCollection;
 import com.like.system.holiday.application.port.in.query.HolidayQueryUseCase;
-import com.like.system.holiday.application.port.out.HolidayQueryDbPort;
+import com.like.system.holiday.application.port.out.HolidayQueryPort;
 import com.like.system.holiday.domain.Holiday;
 
 @Application
 @Service
 public class HolidayQueryService implements HolidayQueryUseCase {
 
-	HolidayQueryDbPort port;
+	HolidayQueryPort port;
 	
-	public HolidayQueryService(HolidayQueryDbPort port) {
+	public HolidayQueryService(HolidayQueryPort port) {
 		this.port = port;
 	}
 	

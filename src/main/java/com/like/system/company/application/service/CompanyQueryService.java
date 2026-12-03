@@ -6,7 +6,7 @@ import org.jmolecules.architecture.hexagonal.Application;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.like.system.company.adapter.out.db.data.CompanyJpaRepository;
+import com.like.system.company.adapter.out.command.db.data.CompanyJpaRepository;
 import com.like.system.company.application.port.in.query.CompanyQueryResultDTO;
 import com.like.system.company.application.port.in.query.CompanyQueryResultDTOMapstruct;
 import com.like.system.company.application.port.in.query.CompanyQueryUseCase;
