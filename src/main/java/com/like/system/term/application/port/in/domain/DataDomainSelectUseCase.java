@@ -4,6 +4,6 @@ import org.jmolecules.architecture.hexagonal.PrimaryPort;
 
 @PrimaryPort
 public interface DataDomainSelectUseCase {
-	DataDomainSaveDTO select(String id);
+	DataDomainSelectDTO select(String id);
 	
 }

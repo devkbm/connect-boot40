@@ -2,7 +2,7 @@ package com.like.system.webresource.adapter.out.query.db;
 
 import org.springframework.stereotype.Repository;
 
-import com.like.system.webresource.adapter.in.command.rest.WebResourceFormSelectDTO;
+import com.like.system.webresource.application.port.in.select.WebResourceSelectDTO;
 import com.like.system.webresource.domain.QWebResource;
 import com.querydsl.core.types.Projections;
 import com.querydsl.jpa.impl.JPAQueryFactory;
@@ -10,7 +10,7 @@ import com.querydsl.jpa.impl.JPAQueryFactory;
 @Repository
 public class WebResourceSelect {
 
-JPAQueryFactory queryFactory;
+	JPAQueryFactory queryFactory;
 	
 	private final QWebResource qWebResource = QWebResource.webResource;
 	
@@ -18,9 +18,9 @@ JPAQueryFactory queryFactory;
 		this.queryFactory = queryFactory;
 	}
 			
-	public WebResourceFormSelectDTO get(String id) {
+	public WebResourceSelectDTO get(String id) {
 		return queryFactory
-				.select(Projections.fields(WebResourceFormSelectDTO.class,							
+				.select(Projections.fields(WebResourceSelectDTO.class,							
 						qWebResource.id.as("resourceId"),
 						qWebResource.name.as("resourceName"),
 						qWebResource.type.as("resourceType"),

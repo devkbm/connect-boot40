@@ -49,6 +49,7 @@ dependencies {
 
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	runtimeOnly 'com.h2database:h2'	
+	runtimeOnly 'org.postgresql:postgresql'
 	
 	implementation 'org.apache.poi:poi:5.5.1'	
 	implementation 'org.apache.poi:poi-ooxml:5.5.1'

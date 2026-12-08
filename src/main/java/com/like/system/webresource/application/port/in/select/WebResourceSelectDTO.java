@@ -1,11 +1,11 @@
-package com.like.system.webresource.adapter.in.command.rest;
+package com.like.system.webresource.application.port.in.select;
 
 import lombok.Builder;
 import lombok.Data;
 
-/*
+
 @Builder
-public record WebResourceFormSelectDTO(				
+public record WebResourceSelectDTO(				
 		String resourceId,		
 		String resourceName,
 		String resourceType,		
@@ -13,9 +13,9 @@ public record WebResourceFormSelectDTO(
 		String description
 		) {
 }
-*/
 
 
+/*
 @Data
 public class WebResourceFormSelectDTO {
 	String resourceId;		
@@ -24,3 +24,4 @@ public class WebResourceFormSelectDTO {
 	String url;
 	String description;
 }
+*/

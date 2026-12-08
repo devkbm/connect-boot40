@@ -31,7 +31,7 @@ import com.like.core.security.oauth2.OAuth2AuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
-@Profile("local")
+@Profile("dev")
 public class WebSecurityConfigLocalTest<S extends Session> {
 
 	private final FindByIndexNameSessionRepository<S> sessionRepository;

@@ -16,7 +16,12 @@ public interface SystemUserMapper {
 	 ORDER
 	    BY A.POST_ID DESC
 	OFFSET #{pagenumber} * #{pagesize} ROWS 
-	FETCH NEXT #{pagesize} + 1 ROWS ONLY      	
+	FETCH NEXT #{pagesize} + 1 ROWS ONLY
+	
+	      	<!--
+		     , LISTAGG(C.ROLE_NM, ',') WITHIN GROUP (ORDER BY C.ROLE_CD) 	roleList
+		     , LISTAGG(D.MENU_GROUP_NM, ',') WITHIN GROUP (ORDER BY D.SEQ) 	menuGroupList
+		     -->
 	 </if>
 	 */
 	
@@ -32,9 +37,9 @@ public interface SystemUserMapper {
 		     , B.DEPT_NM_KOR												deptName
 		     , A.MOBILE_NUM													mobileNum
 		     , A.EMAIL														email
-		     , A.FK_FILE													imageBase64
-		     , LISTAGG(C.ROLE_NM, ',') WITHIN GROUP (ORDER BY C.ROLE_CD) 	roleList
-		     , LISTAGG(D.MENU_GROUP_NM, ',') WITHIN GROUP (ORDER BY D.SEQ) 	menuGroupList	
+		     , A.FK_FILE													imageBase64		     
+		     , ARRAY_AGG(C.ROLE_NM ORDER BY C.ROLE_CD) 						roleList	
+		     , ARRAY_AGG(D.MENU_GROUP_NM ORDER BY D.SEQ) 					menuGroupList
 		     , true   														enabled		     	    
 		  FROM COMUSER A
 		    JOIN (SELECT A.ORG_CD 

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.like.system.webresource.adapter.out.query.db.WebResourceSelect;
+import com.like.system.webresource.application.port.in.select.WebResourceSelectDTO;
 
 @PrimaryAdapter
 @RestController
@@ -23,7 +24,7 @@ public class WebResourceSelectController {
 	@GetMapping("/api/system/webresource/{id}")
 	public ResponseEntity<?> select(@PathVariable String id) {				
 				 							
-		WebResourceFormSelectDTO dto = this.useCase.get(id);
+		WebResourceSelectDTO dto = this.useCase.get(id);
 		
 		return toOne(dto, String.format("%d 건 조회되었습니다.", dto != null ? 1 : 0));
 	}	
