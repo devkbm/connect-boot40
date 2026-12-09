@@ -5,16 +5,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.like.cooperation.workcalendar.application.port.in.calendar.delete.WorkCalendarDeleteUseCase;
-import com.like.cooperation.workcalendar.application.port.out.WorkCalendarCommandDbPort;
+import com.like.cooperation.workcalendar.application.port.out.WorkCalendarPort;
 
 @Application
 @Transactional
 @Service
 public class WorkCalendarDeleteService implements WorkCalendarDeleteUseCase {
 
-	WorkCalendarCommandDbPort dbPort;
+	WorkCalendarPort dbPort;
 	
-	WorkCalendarDeleteService(WorkCalendarCommandDbPort dbPort) {
+	WorkCalendarDeleteService(WorkCalendarPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

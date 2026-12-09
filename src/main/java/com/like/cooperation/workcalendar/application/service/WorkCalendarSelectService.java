@@ -6,16 +6,16 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.like.cooperation.workcalendar.application.port.in.calendar.select.WorkCalendarSelectDTO;
 import com.like.cooperation.workcalendar.application.port.in.calendar.select.WorkCalendarSelectUseCase;
-import com.like.cooperation.workcalendar.application.port.out.WorkCalendarCommandDbPort;
+import com.like.cooperation.workcalendar.application.port.out.WorkCalendarPort;
 
 @Transactional
 @Application
 @Service
 public class WorkCalendarSelectService implements WorkCalendarSelectUseCase {
 
-	WorkCalendarCommandDbPort dbPort;
+	WorkCalendarPort dbPort;
 	
-	WorkCalendarSelectService(WorkCalendarCommandDbPort dbPort) {
+	WorkCalendarSelectService(WorkCalendarPort dbPort) {
 		this.dbPort = dbPort;
 	}
 	

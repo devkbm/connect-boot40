@@ -8,8 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.like.cooperation.workcalendar.application.port.in.calendar.save.WorkCalendarSaveDTO;
 import com.like.cooperation.workcalendar.application.port.in.calendar.save.WorkCalendarSaveUseCase;
-import com.like.cooperation.workcalendar.application.port.out.WorkCalendarCommandDbPort;
-import com.like.cooperation.workcalendar.application.port.out.WorkCalendarMemberCommandDbPort;
+import com.like.cooperation.workcalendar.application.port.out.WorkCalendarPort;
+import com.like.cooperation.workcalendar.application.port.out.WorkCalendarMemberPort;
 import com.like.cooperation.workcalendar.domain.WorkCalendar;
 import com.like.cooperation.workcalendar.domain.WorkCalendarMember;
 import com.like.system.user.export.SystemUserDTOSelectUseCase;
@@ -19,12 +19,12 @@ import com.like.system.user.export.SystemUserDTOSelectUseCase;
 @Transactional
 public class WorkCalendarSaveService implements WorkCalendarSaveUseCase {
 
-	WorkCalendarCommandDbPort dbPort;
-	WorkCalendarMemberCommandDbPort memberDbPort;
+	WorkCalendarPort dbPort;
+	WorkCalendarMemberPort memberDbPort;
 	SystemUserDTOSelectUseCase userSelectUseCase;
 	
-	WorkCalendarSaveService(WorkCalendarCommandDbPort dbPort,
-							WorkCalendarMemberCommandDbPort memberDbPort,
+	WorkCalendarSaveService(WorkCalendarPort dbPort,
+							WorkCalendarMemberPort memberDbPort,
 							SystemUserDTOSelectUseCase userSelectUseCase) {
 		this.dbPort = dbPort;
 		this.memberDbPort = memberDbPort;

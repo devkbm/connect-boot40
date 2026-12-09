@@ -6,8 +6,8 @@ import org.jmolecules.architecture.hexagonal.Application;
 import org.springframework.stereotype.Service;
 
 import com.like.cooperation.workcalendar.domain.WorkCalendarEvent;
-import com.like.cooperation.workcalendar.adapter.out.db.data.WorkCalendarEventJpaRepository;
-import com.like.cooperation.workcalendar.adapter.out.db.data.WorkCalendarJpaRepository;
+import com.like.cooperation.workcalendar.adapter.out.command.data.WorkCalendarEventJpaRepository;
+import com.like.cooperation.workcalendar.adapter.out.command.data.WorkCalendarJpaRepository;
 import com.like.cooperation.workcalendar.application.port.in.event.save.WorkCalendarEventSaveDTO;
 import com.like.cooperation.workcalendar.domain.WorkCalendar;
 
